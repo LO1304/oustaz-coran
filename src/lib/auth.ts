@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 
 export const TEACHER_COOKIE_NAME = "oustaz_auth";
-export const DEFAULT_TEACHER_PIN = process.env.OUSTAZ_PIN || "1234";
+export const DEFAULT_TEACHER_PIN = process.env.OUSTAZ_PIN || "1304";
 
 export async function isTeacherAuthenticated(): Promise<boolean> {
   const cookieStore = await cookies();
