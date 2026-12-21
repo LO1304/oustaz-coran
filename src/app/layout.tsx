@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
-import { Amiri, Noto_Naskh_Arabic, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Amiri,
+  Noto_Naskh_Arabic,
+  Scheherazade_New,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
+});
+
+const scheherazade = Scheherazade_New({
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+  variable: "--font-scheherazade",
 });
 
 const notoArabic = Noto_Naskh_Arabic({
@@ -33,7 +44,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${jakarta.variable} ${notoArabic.variable} ${amiri.variable}`}
+      className={`${jakarta.variable} ${scheherazade.variable} ${notoArabic.variable} ${amiri.variable}`}
     >
       <body className="min-h-screen font-sans antialiased bg-[#faf7f2] text-stone-900">
         {children}

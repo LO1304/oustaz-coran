@@ -156,7 +156,9 @@ export default function StudentSessionPage({
     return st === "validated" || st === "excellent";
   }).length;
 
-  const activeItem = items.find((it) => it.id === selectedItemId) || items[0] || null;
+  const activeIndex = items.findIndex((it) => it.id === selectedItemId);
+  const resolvedIndex = activeIndex >= 0 ? activeIndex : 0;
+  const activeItem = items[resolvedIndex] || null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -355,7 +357,19 @@ export default function StudentSessionPage({
           <QuranReciterReader
             key={activeItem.id}
             verses={activeItem.verses}
+            surahNumber={activeItem.surah_number}
+            surahName={activeItem.surah_name}
             reciterName={reciterName}
+            onPrevSurah={
+              resolvedIndex > 0
+                ? () => setSelectedItemId(items[resolvedIndex - 1].id)
+                : undefined
+            }
+            onNextSurah={
+              resolvedIndex + 1 < items.length
+                ? () => setSelectedItemId(items[resolvedIndex + 1].id)
+                : undefined
+            }
           />
         </div>
       )}

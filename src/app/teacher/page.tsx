@@ -725,9 +725,11 @@ export default function TeacherPage() {
                       <h3 className="font-bold text-stone-900 mt-0.5">
                         {s.title}
                       </h3>
-                      {s.surah_name && itemCount <= 1 && (
+                      {s.surah_name && (
                         <p className="text-xs text-stone-500">
-                          {s.surah_name} (v.{s.ayah_start}-{s.ayah_end})
+                          {itemCount > 1
+                            ? `${itemCount} sourates dans ce parcours`
+                            : `${s.surah_name} (v.${s.ayah_start}-${s.ayah_end})`}
                         </p>
                       )}
                     </div>
@@ -800,12 +802,21 @@ export default function TeacherPage() {
               : "Récitations reçues"}
           </h2>
 
-          {/* Mastery Overview for Multi-Surah Sessions */}
-          {selectedSession && selectedItems.length > 1 && (
+          {/* Mastery Overview for Session Surahs */}
+          {selectedSession && selectedItems.length > 0 && (
             <div className="rounded-2xl border border-emerald-200 bg-white p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-emerald-900 mb-2.5">
-                <Award className="h-4 w-4 text-emerald-700" />
-                Maîtrise des sourates du parcours
+              <div className="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wide text-emerald-900 mb-2.5">
+                <span className="inline-flex items-center gap-2">
+                  <Award className="h-4 w-4 text-emerald-700" />
+                  Sourates du programme ({selectedItems.length})
+                </span>
+                <Link
+                  href={`/r/${selectedSession.code}`}
+                  target="_blank"
+                  className="text-emerald-700 hover:underline font-semibold normal-case"
+                >
+                  Ouvrir le livre élève →
+                </Link>
               </div>
               <div className="flex flex-wrap gap-2">
                 {selectedItems.map((it, idx) => {
