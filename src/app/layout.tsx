@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { Amiri, Noto_Naskh_Arabic, Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+});
+
+const notoArabic = Noto_Naskh_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-arabic",
+});
+
+const amiri = Amiri({
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+  variable: "--font-amiri",
+});
+
+export const metadata: Metadata = {
+  title: "OustazCoran — Récitation & Hifz par lien",
+  description:
+    "Plateforme simple et directe pour enseigner le Coran : créez un lien, vos élèves écoutent le récitateur, mémorisent et récitent.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="fr"
+      className={`${jakarta.variable} ${notoArabic.variable} ${amiri.variable}`}
+    >
+      <body className="min-h-screen font-sans antialiased bg-[#faf7f2] text-stone-900">
+        {children}
+      </body>
+    </html>
+  );
+}
