@@ -15,16 +15,16 @@ FROM node:22-slim AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
-ENV PORT=8080
+ENV PORT=7860
 ENV HOSTNAME="0.0.0.0"
 ENV STORAGE_DIR="/app/storage"
 ENV OUSTAZ_PIN="1304"
 
-RUN mkdir -p /app/storage/data /app/storage/uploads
+RUN mkdir -p /app/storage/data /app/storage/uploads && chmod -R 777 /app/storage
 
 COPY --from=base /app/.next/standalone ./
 COPY --from=base /app/.next/static ./.next/static
 
-EXPOSE 8080
+EXPOSE 7860
 
 CMD ["node", "server.js"]
