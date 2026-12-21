@@ -22,7 +22,7 @@ export default function HomePage() {
   };
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center px-5 py-12">
+    <main className="animate-fade-up mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center px-5 py-12">
       <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-xs font-semibold text-emerald-800">
         <BookOpen className="h-4 w-4" />
         OustazCoran — Studio de Récitation & Hifz
@@ -40,7 +40,7 @@ export default function HomePage() {
 
       <div className="mt-10 grid w-full gap-6 sm:grid-cols-2">
         {/* Student Card */}
-        <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
+        <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md">
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
             <Headphones className="h-5 w-5" />
           </div>
@@ -70,7 +70,7 @@ export default function HomePage() {
         </div>
 
         {/* Teacher Card */}
-        <div className="rounded-3xl border border-emerald-200 bg-emerald-900 p-6 text-white shadow-sm flex flex-col justify-between">
+        <div className="rounded-3xl border border-emerald-200 bg-emerald-900 p-6 text-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between">
           <div>
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-800 text-emerald-200">
               <GraduationCap className="h-5 w-5" />

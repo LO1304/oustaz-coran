@@ -408,7 +408,7 @@ export default function TeacherPage() {
   const selectedSession = sessions.find((s) => s.code === selectedCode);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+    <main className="animate-fade-up mx-auto max-w-6xl px-4 py-6 sm:px-6">
       {/* Top Bar */}
       <header className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
         <div className="flex items-center gap-3">
@@ -447,7 +447,7 @@ export default function TeacherPage() {
 
       {/* Create Session Panel */}
       {showCreate && (
-        <section className="mb-8 rounded-3xl border border-emerald-200 bg-white p-6 shadow-sm">
+        <section className="animate-pop mb-8 rounded-3xl border border-emerald-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-bold text-stone-900">
             Créer une séance ou un parcours multi-sourates
           </h2>
@@ -704,10 +704,10 @@ export default function TeacherPage() {
                 <div
                   key={s.id}
                   onClick={() => selectSession(s.code)}
-                  className={`rounded-2xl border p-4 transition cursor-pointer ${
+                  className={`rounded-2xl border p-4 transition duration-150 cursor-pointer active:scale-[0.99] ${
                     active
                       ? "border-emerald-600 bg-emerald-50/60 shadow-sm"
-                      : "border-stone-200 bg-white hover:border-emerald-300"
+                      : "border-stone-200 bg-white hover:border-emerald-300 hover:-translate-y-0.5 hover:shadow-sm"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">

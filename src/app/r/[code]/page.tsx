@@ -249,7 +249,7 @@ export default function StudentSessionPage({
     items.length > 0 ? Math.round((masteredCount / items.length) * 100) : 0;
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+    <main className="animate-fade-up mx-auto max-w-3xl px-4 py-8 sm:px-6">
       {/* Header */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>

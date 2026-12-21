@@ -217,7 +217,7 @@ export default function QuranReciterReader({
 
   return (
     <div
-      className={`rounded-3xl border ${t.border} ${t.card} p-4 sm:p-8 shadow-sm transition-colors duration-200`}
+      className={`animate-fade-up rounded-3xl border ${t.border} ${t.card} p-4 sm:p-8 shadow-sm transition-colors duration-200`}
     >
       {/* Top Toolbar (Responsive Mobile + PC) */}
       <div className="mb-4 flex flex-col gap-3 border-b border-stone-200/50 pb-4">
@@ -227,12 +227,17 @@ export default function QuranReciterReader({
             <button
               type="button"
               onClick={togglePlayAll}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-emerald-700 px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-emerald-800 transition cursor-pointer"
+              className="btn-tactile inline-flex min-h-[40px] items-center gap-2 rounded-full bg-emerald-700 px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-emerald-800 cursor-pointer"
             >
               {isPlayingAll ? (
                 <>
                   <Pause className="h-4 w-4" />
-                  Pause
+                  <span>Pause</span>
+                  <span className="flex items-end gap-0.5 h-3.5 ml-0.5">
+                    <span className="w-0.5 h-full bg-white rounded-full wave-bar" style={{ animationDelay: "0ms" }} />
+                    <span className="w-0.5 h-full bg-white rounded-full wave-bar" style={{ animationDelay: "180ms" }} />
+                    <span className="w-0.5 h-full bg-white rounded-full wave-bar" style={{ animationDelay: "360ms" }} />
+                  </span>
                 </>
               ) : (
                 <>
