@@ -86,6 +86,7 @@ export default function StudentSessionPage({
   const [session, setSession] = useState<SessionData | null>(null);
   const [items, setItems] = useState<SessionItemData[]>([]);
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
+  const [autoPlayNext, setAutoPlayNext] = useState(false);
   const [submissions, setSubmissions] = useState<SubmissionData[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
@@ -301,6 +302,7 @@ export default function StudentSessionPage({
                   key={it.id}
                   type="button"
                   onClick={() => {
+                    setAutoPlayNext(false);
                     setSelectedItemId(it.id);
                     setSubmittedSuccess(false);
                   }}
@@ -360,14 +362,29 @@ export default function StudentSessionPage({
             surahNumber={activeItem.surah_number}
             surahName={activeItem.surah_name}
             reciterName={reciterName}
+            autoPlay={autoPlayNext}
+            onSurahEnded={
+              resolvedIndex + 1 < items.length
+                ? () => {
+                    setAutoPlayNext(true);
+                    setSelectedItemId(items[resolvedIndex + 1].id);
+                  }
+                : undefined
+            }
             onPrevSurah={
               resolvedIndex > 0
-                ? () => setSelectedItemId(items[resolvedIndex - 1].id)
+                ? () => {
+                    setAutoPlayNext(false);
+                    setSelectedItemId(items[resolvedIndex - 1].id);
+                  }
                 : undefined
             }
             onNextSurah={
               resolvedIndex + 1 < items.length
-                ? () => setSelectedItemId(items[resolvedIndex + 1].id)
+                ? () => {
+                    setAutoPlayNext(false);
+                    setSelectedItemId(items[resolvedIndex + 1].id);
+                  }
                 : undefined
             }
           />

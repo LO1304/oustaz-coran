@@ -88,6 +88,8 @@ interface QuranReciterReaderProps {
   surahName?: string;
   reciterName?: string;
   defaultRiwaya?: "warsh" | "hafs";
+  autoPlay?: boolean;
+  onSurahEnded?: () => void;
   onPrevSurah?: () => void;
   onNextSurah?: () => void;
 }
@@ -106,6 +108,8 @@ export default function QuranReciterReader({
   surahName,
   reciterName,
   defaultRiwaya = "warsh",
+  autoPlay = false,
+  onSurahEnded,
   onPrevSurah,
   onNextSurah,
 }: QuranReciterReaderProps) {
@@ -122,6 +126,8 @@ export default function QuranReciterReader({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const loopRef = useRef(loopVerse);
   loopRef.current = loopVerse;
+  const onSurahEndedRef = useRef(onSurahEnded);
+  onSurahEndedRef.current = onSurahEnded;
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("oustaz_mushaf_theme") as MushafTheme | null;
@@ -129,6 +135,43 @@ export default function QuranReciterReader({
     const savedSize = localStorage.getItem("oustaz_mushaf_size");
     if (savedSize) setFontSize(Number(savedSize) || 30);
   }, []);
+
+  useEffect(() => {
+    if (autoPlay && verses.length > 0) {
+      playVerseAt(0, true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlay]);
+
+  useEffect(() => {
+    if (typeof navigator !== "undefined" && "mediaSession" in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: surahName || "Récitation du Coran",
+        artist: reciterName || "OustazCoran",
+        album: "OustazCoran",
+      });
+      navigator.mediaSession.setActionHandler("play", () => {
+        if (audioRef.current && audioRef.current.paused) {
+          audioRef.current.play().catch(() => {});
+        } else {
+          playVerseAt(playingIndex ?? 0, true);
+        }
+      });
+      navigator.mediaSession.setActionHandler("pause", () => {
+        audioRef.current?.pause();
+        setIsPlayingAll(false);
+      });
+      navigator.mediaSession.setActionHandler(
+        "nexttrack",
+        onNextSurah ? () => onNextSurah() : null
+      );
+      navigator.mediaSession.setActionHandler(
+        "previoustrack",
+        onPrevSurah ? () => onPrevSurah() : null
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [surahName, reciterName, onNextSurah, onPrevSurah]);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -185,6 +228,10 @@ export default function QuranReciterReader({
         audio.play().catch(() => {});
       } else if (continuous && index + 1 < verses.length) {
         playVerseAt(index + 1, true);
+      } else if (continuous && onSurahEndedRef.current) {
+        setPlayingIndex(null);
+        setIsPlayingAll(false);
+        onSurahEndedRef.current();
       } else {
         setPlayingIndex(null);
         setIsPlayingAll(false);
