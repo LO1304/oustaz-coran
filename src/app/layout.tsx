@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Amiri,
   Noto_Naskh_Arabic,
@@ -6,6 +6,7 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
+import PwaRegister from "@/components/PwaRegister";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -34,6 +35,20 @@ export const metadata: Metadata = {
   title: "OustazCoran — Récitation & Hifz par lien",
   description:
     "Plateforme simple et directe pour enseigner le Coran : créez un lien, vos élèves écoutent le récitateur, mémorisent et récitent.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "OustazCoran",
+  },
+  icons: {
+    icon: "/icon-192.png",
+    apple: "/icon-192.png",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#047857",
 };
 
 export default function RootLayout({
@@ -48,6 +63,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen font-sans antialiased bg-[#faf7f2] text-stone-900">
         {children}
+        <PwaRegister />
       </body>
     </html>
   );

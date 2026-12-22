@@ -96,7 +96,7 @@ export default function TeacherPage() {
   const [rangeEnd, setRangeEnd] = useState<number>(114);
   const [parcoursItems, setParcoursItems] = useState<ParcoursDraftItem[]>([]);
   const [riwaya, setRiwaya] = useState<"warsh" | "hafs">("warsh");
-  const [reciterId, setReciterId] = useState<string>("warsh.yassin");
+  const [reciterId, setReciterId] = useState<string>("warsh.darou_minane");
   const [title, setTitle] = useState("");
   const [instructions, setInstructions] = useState("");
   const [customText, setCustomText] = useState("");

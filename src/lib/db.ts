@@ -93,6 +93,8 @@ export interface VerseItem {
   textWarsh?: string;
   textHafs?: string;
   audio: string;
+  audioStart?: number;
+  audioEnd?: number;
 }
 
 export interface SessionRow {

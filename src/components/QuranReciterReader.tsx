@@ -18,6 +18,8 @@ export interface Verse {
   textWarsh?: string;
   textHafs?: string;
   audio: string;
+  audioStart?: number;
+  audioEnd?: number;
 }
 
 type MushafTheme = "parchemin" | "clair" | "emeraude" | "nuit";
@@ -128,6 +130,10 @@ export default function QuranReciterReader({
   loopRef.current = loopVerse;
   const onSurahEndedRef = useRef(onSurahEnded);
   onSurahEndedRef.current = onSurahEnded;
+  const playingIndexRef = useRef<number | null>(playingIndex);
+  playingIndexRef.current = playingIndex;
+  const continuousRef = useRef<boolean>(isPlayingAll);
+  continuousRef.current = isPlayingAll;
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("oustaz_mushaf_theme") as MushafTheme | null;
@@ -210,25 +216,83 @@ export default function QuranReciterReader({
 
     const audio = audioRef.current;
 
-    if (playingIndex === index && !audio.paused && !continuous) {
+    if (playingIndexRef.current === index && !audio.paused && !continuous) {
       audio.pause();
       setPlayingIndex(null);
       setIsPlayingAll(false);
       return;
     }
 
-    audio.src = verse.audio;
-    audio.playbackRate = playbackRate;
     setPlayingIndex(index);
+    playingIndexRef.current = index;
     setIsPlayingAll(continuous);
+    continuousRef.current = continuous;
+
+    const startOffset = verse.audioStart ?? 0;
+    const isSameSrc = audio.src === verse.audio;
+
+    if (!isSameSrc) {
+      audio.src = verse.audio;
+    }
+    audio.playbackRate = playbackRate;
+
+    const startPlay = () => {
+      if (verse.audioStart !== undefined && Math.abs(audio.currentTime - startOffset) > 0.5) {
+        audio.currentTime = startOffset;
+      }
+      audio.play().catch(() => {
+        setPlayingIndex(null);
+        setIsPlayingAll(false);
+      });
+    };
+
+    audio.ontimeupdate = () => {
+      const idx = playingIndexRef.current;
+      if (idx === null) return;
+      const cur = verses[idx];
+      if (!cur || cur.audioEnd === undefined) return;
+
+      if (audio.currentTime >= cur.audioEnd - 0.08) {
+        if (loopRef.current) {
+          audio.currentTime = cur.audioStart ?? 0;
+        } else if (continuousRef.current && idx + 1 < verses.length) {
+          const nextIdx = idx + 1;
+          const nextVerse = verses[nextIdx];
+          if (nextVerse.audio === cur.audio) {
+            setPlayingIndex(nextIdx);
+            playingIndexRef.current = nextIdx;
+            if (
+              nextVerse.audioStart !== undefined &&
+              Math.abs(audio.currentTime - nextVerse.audioStart) > 0.6
+            ) {
+              audio.currentTime = nextVerse.audioStart;
+            }
+          } else {
+            playVerseAt(nextIdx, true);
+          }
+        } else if (continuousRef.current && onSurahEndedRef.current) {
+          audio.pause();
+          setPlayingIndex(null);
+          setIsPlayingAll(false);
+          onSurahEndedRef.current();
+        } else {
+          audio.pause();
+          setPlayingIndex(null);
+          setIsPlayingAll(false);
+        }
+      }
+    };
 
     audio.onended = () => {
+      const idx = playingIndexRef.current;
+      if (idx === null) return;
+      const cur = verses[idx];
       if (loopRef.current) {
-        audio.currentTime = 0;
+        audio.currentTime = cur?.audioStart ?? 0;
         audio.play().catch(() => {});
-      } else if (continuous && index + 1 < verses.length) {
-        playVerseAt(index + 1, true);
-      } else if (continuous && onSurahEndedRef.current) {
+      } else if (continuousRef.current && idx + 1 < verses.length) {
+        playVerseAt(idx + 1, true);
+      } else if (continuousRef.current && onSurahEndedRef.current) {
         setPlayingIndex(null);
         setIsPlayingAll(false);
         onSurahEndedRef.current();
@@ -238,10 +302,15 @@ export default function QuranReciterReader({
       }
     };
 
-    audio.play().catch(() => {
-      setPlayingIndex(null);
-      setIsPlayingAll(false);
-    });
+    if (!isSameSrc && startOffset > 0) {
+      audio.onloadedmetadata = () => {
+        audio.onloadedmetadata = null;
+        startPlay();
+      };
+      audio.load();
+    } else {
+      startPlay();
+    }
   };
 
   const togglePlayAll = () => {

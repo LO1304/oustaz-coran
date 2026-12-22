@@ -24,6 +24,7 @@ RUN mkdir -p /app/storage/data /app/storage/uploads && chmod -R 777 /app/storage
 
 COPY --from=base /app/.next/standalone ./
 COPY --from=base /app/.next/static ./.next/static
+COPY --from=base /app/public ./public
 
 EXPOSE 8080
 

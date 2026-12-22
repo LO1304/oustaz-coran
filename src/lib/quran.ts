@@ -1,4 +1,6 @@
 import type { VerseItem } from "./db";
+import kamilList from "@/data/kamil_darou_minane.json";
+import kamilSync from "@/data/kamil_darou_minane_sync.json";
 
 export type Riwaya = "warsh" | "hafs";
 
@@ -12,9 +14,15 @@ export interface ReciterOption {
 
 export const RECITERS: ReciterOption[] = [
   {
+    id: "warsh.darou_minane",
+    name: "Kamil de Darou Minane (Serigne Fallou Mbacké)",
+    style: "Warsh — Kamil authentique (Recommandé)",
+    riwaya: "warsh",
+  },
+  {
     id: "warsh.yassin",
     name: "Yassin Al-Jazaery",
-    style: "Warsh — clair et posé (Recommandé)",
+    style: "Warsh — clair et posé",
     riwaya: "warsh",
     everyAyahFolder: "warsh_yassin_al_jazaery_64kbps",
   },
@@ -63,6 +71,19 @@ function pad3(n: number): string {
   return String(n).padStart(3, "0");
 }
 
+function getKamilAudioForSurah(surahNumber: number): {
+  audioUrl: string;
+  timestamps: number[][];
+} | null {
+  const entry = (
+    kamilList as Array<{ audio_url: string; surahs: number[] }>
+  ).find((item) => Array.isArray(item.surahs) && item.surahs.includes(surahNumber));
+  if (!entry) return null;
+  const syncMap = kamilSync as unknown as Record<string, number[][]>;
+  const timestamps = syncMap[String(surahNumber)] || [];
+  return { audioUrl: entry.audio_url, timestamps };
+}
+
 export async function fetchSurahVerses(
   surahNumber: number,
   ayahStart: number,
@@ -71,10 +92,11 @@ export async function fetchSurahVerses(
   riwaya: Riwaya = "warsh"
 ): Promise<{ surahName: string; verses: VerseItem[] }> {
   const reciter = RECITERS.find((r) => r.id === reciterId);
+  const isDarouMinane = reciterId === "warsh.darou_minane";
+  const kamilInfo = isDarouMinane ? getKamilAudioForSurah(surahNumber) : null;
 
-  // Fetch Surah metadata + Hafs audio if needed
   const audioEditionId =
-    reciter && !reciter.everyAyahFolder ? reciter.id : "ar.husary";
+    reciter && !reciter.everyAyahFolder && !isDarouMinane ? reciter.id : "ar.husary";
 
   const alquranUrl = `https://api.alquran.cloud/v1/surah/${surahNumber}/editions/quran-uthmani,${encodeURIComponent(audioEditionId)}`;
   const alquranRes = await fetch(alquranUrl, { next: { revalidate: 86400 } });
@@ -93,7 +115,6 @@ export async function fetchSurahVerses(
   const textEdition = alquranJson.data[0];
   const audioEdition = alquranJson.data[1];
 
-  // If Warsh text is requested, fetch Warsh chapter text
   let warshMap: Map<number, string> | null = null;
   if (riwaya === "warsh") {
     const warshUrl = `https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranwarsh/${surahNumber}.json`;
@@ -121,9 +142,18 @@ export async function fetchSurahVerses(
       const textHafs = String(t.text);
       const textWarsh = warshMap?.get(numInSurah) || textHafs;
       const verseText = riwaya === "warsh" ? textWarsh : textHafs;
-      const verseAudio = reciter?.everyAyahFolder
-        ? `https://everyayah.com/data/warsh/${reciter.everyAyahFolder}/${pad3(surahNumber)}${pad3(numInSurah)}.mp3`
-        : a?.audio || a?.audioSecondary?.[0] || "";
+
+      let verseAudio = a?.audio || a?.audioSecondary?.[0] || "";
+      let audioStart: number | undefined;
+      let audioEnd: number | undefined;
+
+      if (kamilInfo && kamilInfo.timestamps[numInSurah - 1]) {
+        verseAudio = kamilInfo.audioUrl;
+        audioStart = kamilInfo.timestamps[numInSurah - 1][0];
+        audioEnd = kamilInfo.timestamps[numInSurah - 1][1];
+      } else if (reciter?.everyAyahFolder) {
+        verseAudio = `https://everyayah.com/data/warsh/${reciter.everyAyahFolder}/${pad3(surahNumber)}${pad3(numInSurah)}.mp3`;
+      }
 
       verses.push({
         numberInSurah: numInSurah,
@@ -131,6 +161,8 @@ export async function fetchSurahVerses(
         textWarsh,
         textHafs,
         audio: verseAudio,
+        audioStart,
+        audioEnd,
       });
     }
   }

@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     const formData = await req.formData();
     const title = String(formData.get("title") || "").trim();
     const riwaya = String(formData.get("riwaya") || "warsh") === "hafs" ? "hafs" : "warsh";
-    const reciterId = String(formData.get("reciterId") || "warsh.yassin").trim();
+    const reciterId = String(formData.get("reciterId") || "warsh.darou_minane").trim();
     const customText = String(formData.get("customText") || "").trim() || null;
     const instructions = String(formData.get("instructions") || "").trim() || null;
     const teacherAudio = formData.get("teacherAudio");
