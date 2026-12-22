@@ -127,7 +127,8 @@ export default function QuranReciterReader({
   const [riwaya, setRiwaya] = useState<"warsh" | "hafs">(defaultRiwaya);
   const [viewMode, setViewMode] = useState<"text" | "pdf">("text");
   const [theme, setTheme] = useState<MushafTheme>("touba");
-  const [fontSize, setFontSize] = useState<number>(30);
+  const [fontSize, setFontSize] = useState<number>(38);
+  const [isBold, setIsBold] = useState<boolean>(true);
   const [hideText, setHideText] = useState(false);
   const [peekedVerses, setPeekedVerses] = useState<Record<number, boolean>>({});
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
@@ -210,7 +211,7 @@ export default function QuranReciterReader({
 
   const changeFontSize = (delta: number) => {
     setFontSize((prev) => {
-      const next = Math.min(44, Math.max(22, prev + delta));
+      const next = Math.min(56, Math.max(26, prev + delta));
       localStorage.setItem("oustaz_mushaf_size", String(next));
       return next;
     });
@@ -550,7 +551,7 @@ export default function QuranReciterReader({
             <div className="flex items-center gap-1 rounded-full border border-[#c6922c]/40 bg-white/90 px-2 py-0.5 text-xs font-bold text-stone-800">
               <button
                 type="button"
-                onClick={() => changeFontSize(-3)}
+                onClick={() => changeFontSize(-4)}
                 className="px-1.5 py-0.5 hover:text-[#0f2942] cursor-pointer"
               >
                 A-
@@ -558,10 +559,21 @@ export default function QuranReciterReader({
               <span className="text-stone-300">|</span>
               <button
                 type="button"
-                onClick={() => changeFontSize(3)}
+                onClick={() => changeFontSize(4)}
                 className="px-1.5 py-0.5 hover:text-[#0f2942] cursor-pointer"
               >
                 A+
+              </button>
+              <span className="text-stone-300">|</span>
+              <button
+                type="button"
+                onClick={() => setIsBold((b) => !b)}
+                className={`px-1.5 py-0.5 rounded-full cursor-pointer ${
+                  isBold ? "bg-[#0f2942] text-[#f7e7c4]" : "text-stone-600"
+                }`}
+                title="Écriture grasse pour débutants"
+              >
+                Gras
               </button>
             </div>
           </div>
@@ -614,9 +626,11 @@ export default function QuranReciterReader({
             className={`text-right ${t.text}`}
             style={{
               fontSize: `${fontSize}px`,
-              lineHeight: 2.35,
+              fontWeight: isBold ? 700 : 400,
+              lineHeight: 2.5,
+              wordSpacing: "0.14em",
               fontFamily:
-                "var(--font-scheherazade), var(--font-arabic), var(--font-amiri), serif",
+                "var(--font-arabic), var(--font-scheherazade), var(--font-amiri), serif",
             }}
           >
             {verses.map((v, idx) => {

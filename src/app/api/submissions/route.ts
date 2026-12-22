@@ -47,6 +47,20 @@ export async function POST(req: Request) {
     const id = crypto.randomUUID();
     const createdAt = new Date().toISOString();
 
+    // Ensure student profile exists
+    const existingStudent = db
+      .prepare("SELECT id FROM students WHERE LOWER(name) = LOWER(?)")
+      .get(studentName);
+    if (!existingStudent) {
+      db.prepare(
+        "INSERT INTO students (id, name, whatsapp, created_at) VALUES (?, ?, ?, ?)"
+      ).run(crypto.randomUUID(), studentName, studentWhatsapp, createdAt);
+    } else if (studentWhatsapp) {
+      db.prepare(
+        "UPDATE students SET whatsapp = ? WHERE LOWER(name) = LOWER(?)"
+      ).run(studentWhatsapp, studentName);
+    }
+
     db.prepare(
       `INSERT INTO submissions (
         id, session_id, session_item_id, student_name, student_whatsapp, audio_path, note, status, created_at

@@ -98,6 +98,7 @@ export default function TeacherPage() {
   const [riwaya, setRiwaya] = useState<"warsh" | "hafs">("warsh");
   const [reciterId, setReciterId] = useState<string>("warsh.darou_minane");
   const [title, setTitle] = useState("");
+  const [assignedStudent, setAssignedStudent] = useState("");
   const [instructions, setInstructions] = useState("");
   const [customText, setCustomText] = useState("");
   const [teacherAudio, setTeacherAudio] = useState<Blob | null>(null);
@@ -220,6 +221,9 @@ export default function TeacherPage() {
     try {
       const fd = new FormData();
       if (title.trim()) fd.append("title", title.trim());
+      if (assignedStudent.trim()) {
+        fd.append("assignedStudent", assignedStudent.trim());
+      }
 
       const finalItems =
         parcoursItems.length > 0
@@ -615,16 +619,29 @@ export default function TeacherPage() {
               </div>
             )}
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-3">
               <div>
                 <label className="block text-xs font-semibold text-stone-600 mb-1">
-                  Nom de la séance / de l&apos;élève (optionnel)
+                  Nom de la séance (optionnel)
                 </label>
                 <input
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Ex : Programme de Bilal — Juz Amma"
+                  placeholder="Ex : Programme Juz Amma"
+                  className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-stone-600 mb-1">
+                  Prénom de l&apos;élève (pour son profil)
+                </label>
+                <input
+                  type="text"
+                  value={assignedStudent}
+                  onChange={(e) => setAssignedStudent(e.target.value)}
+                  placeholder="Ex : Bilal"
                   className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm"
                 />
               </div>
@@ -637,7 +654,7 @@ export default function TeacherPage() {
                   type="text"
                   value={instructions}
                   onChange={(e) => setInstructions(e.target.value)}
-                  placeholder="Ex : Écoutez Al-Husary 3 fois puis récitez."
+                  placeholder="Ex : Écoutez 3 fois puis récitez."
                   className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm"
                 />
               </div>

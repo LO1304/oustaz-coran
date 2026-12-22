@@ -599,6 +599,10 @@ export default function StudentSessionPage({
             <Library className="h-4 w-4 text-[#e5b84b]" />
             <span>Coran</span>
           </Link>
+          <Link href="/eleve" className="flex flex-col items-center gap-0.5 py-1">
+            <Award className="h-4 w-4 text-[#e5b84b]" />
+            <span>Profil</span>
+          </Link>
         </div>
       </nav>
     </div>

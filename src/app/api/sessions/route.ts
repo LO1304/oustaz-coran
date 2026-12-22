@@ -42,6 +42,7 @@ export async function POST(req: Request) {
   try {
     const formData = await req.formData();
     const title = String(formData.get("title") || "").trim();
+    const assignedStudent = String(formData.get("assignedStudent") || "").trim() || null;
     const riwaya = String(formData.get("riwaya") || "warsh") === "hafs" ? "hafs" : "warsh";
     const reciterId = String(formData.get("reciterId") || "warsh.darou_minane").trim();
     const customText = String(formData.get("customText") || "").trim() || null;
@@ -124,13 +125,14 @@ export async function POST(req: Request) {
 
     db.prepare(
       `INSERT INTO sessions (
-        id, code, title, surah_number, surah_name, ayah_start, ayah_end,
+        id, code, title, assigned_student, surah_number, surah_name, ayah_start, ayah_end,
         reciter_id, custom_text, instructions, teacher_audio_path, verses_json, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ).run(
       id,
       code,
       finalTitle,
+      assignedStudent,
       first ? first.surahNumber : null,
       first ? first.surahName : null,
       first ? first.ayahStart : null,

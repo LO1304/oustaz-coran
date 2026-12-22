@@ -74,6 +74,13 @@ export default function HomePage() {
                 <ArrowRight className="h-4 w-4" />
               </button>
             </form>
+
+            <Link
+              href="/eleve"
+              className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#0f2942] hover:underline"
+            >
+              Ouvrir mon Profil Élève (à réciter / validées) →
+            </Link>
           </div>
 
           {/* Full Quran Card */}

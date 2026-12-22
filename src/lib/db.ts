@@ -21,10 +21,18 @@ export function getDb(): DatabaseSync {
       PRAGMA journal_mode = DELETE;
       PRAGMA foreign_keys = ON;
 
+      CREATE TABLE IF NOT EXISTS students (
+        id TEXT PRIMARY KEY,
+        name TEXT UNIQUE NOT NULL,
+        whatsapp TEXT,
+        created_at TEXT NOT NULL
+      );
+
       CREATE TABLE IF NOT EXISTS sessions (
         id TEXT PRIMARY KEY,
         code TEXT UNIQUE NOT NULL,
         title TEXT NOT NULL,
+        assigned_student TEXT,
         surah_number INTEGER,
         surah_name TEXT,
         ayah_start INTEGER,
@@ -81,6 +89,11 @@ export function getDb(): DatabaseSync {
     } catch {
       // Column already exists
     }
+    try {
+      db.exec(`ALTER TABLE sessions ADD COLUMN assigned_student TEXT`);
+    } catch {
+      // Column already exists
+    }
 
     globalThis.__oustazDb = db;
   }
@@ -101,6 +114,7 @@ export interface SessionRow {
   id: string;
   code: string;
   title: string;
+  assigned_student: string | null;
   surah_number: number | null;
   surah_name: string | null;
   ayah_start: number | null;
