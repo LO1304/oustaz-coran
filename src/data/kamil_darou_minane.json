@@ -1,0 +1,416 @@
+[
+  {
+    "num": 1,
+    "msg_id": 64,
+    "date": "2026-02-24",
+    "title_fr": "Sourate Al-Fâtiha",
+    "title_ar": "سورة الفاتحة",
+    "duration": 34,
+    "duration_display": "00:34",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797377260/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_01_m64.mp3",
+    "surahs": [
+      1
+    ]
+  },
+  {
+    "num": 2,
+    "msg_id": 65,
+    "date": "2026-02-24",
+    "title_fr": "Sourate Al-Baqara",
+    "title_ar": "سورة البقرة",
+    "duration": 5071,
+    "duration_display": "1h 24m",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797377392/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_02_m65.mp3",
+    "surahs": [
+      2
+    ]
+  },
+  {
+    "num": 3,
+    "msg_id": 66,
+    "date": "2026-02-24",
+    "title_fr": "Sourate Âl-‘Imrân",
+    "title_ar": "سورة ءال عمران",
+    "duration": 2910,
+    "duration_display": "48:30",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797377516/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_03_m66.mp3",
+    "surahs": [
+      3
+    ]
+  },
+  {
+    "num": 4,
+    "msg_id": 67,
+    "date": "2026-02-24",
+    "title_fr": "Sourate An-Nisâ’",
+    "title_ar": "سورة النساء",
+    "duration": 3130,
+    "duration_display": "52:10",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797377658/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_04_m67.mp3",
+    "surahs": [
+      4
+    ]
+  },
+  {
+    "num": 5,
+    "msg_id": 70,
+    "date": "2026-03-04",
+    "title_fr": "Sourate Al-Mâ’ida",
+    "title_ar": "سورة المائدة",
+    "duration": 2450,
+    "duration_display": "40:50",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797377731/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_05_m70.mp3",
+    "surahs": [
+      5
+    ]
+  },
+  {
+    "num": 6,
+    "msg_id": 71,
+    "date": "2026-03-04",
+    "title_fr": "Sourate Al-An‘âm",
+    "title_ar": "سورة الأنعام",
+    "duration": 2658,
+    "duration_display": "44:18",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797377806/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_06_m71.mp3",
+    "surahs": [
+      6
+    ]
+  },
+  {
+    "num": 7,
+    "msg_id": 72,
+    "date": "2026-03-04",
+    "title_fr": "Sourate Al-A‘râf",
+    "title_ar": "سورة الأعراف",
+    "duration": 2891,
+    "duration_display": "48:11",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797377874/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_07_m72.mp3",
+    "surahs": [
+      7
+    ]
+  },
+  {
+    "num": 8,
+    "msg_id": 73,
+    "date": "2026-03-04",
+    "title_fr": "Al-Anfâl & At-Tawba",
+    "title_ar": "سورة الأنفال و سورة التوبة",
+    "duration": 3199,
+    "duration_display": "53:19",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797377953/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_08_m73.mp3",
+    "surahs": [
+      8,
+      9
+    ]
+  },
+  {
+    "num": 9,
+    "msg_id": 74,
+    "date": "2026-03-04",
+    "title_fr": "Yûnus & Hûd",
+    "title_ar": "سورة يونس و سورة هود",
+    "duration": 3202,
+    "duration_display": "53:22",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797378030/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_09_m74.mp3",
+    "surahs": [
+      10,
+      11
+    ]
+  },
+  {
+    "num": 10,
+    "msg_id": 75,
+    "date": "2026-03-04",
+    "title_fr": "Yûsuf & Ar-Ra‘d",
+    "title_ar": "سورة يوسف و سورة الرعد",
+    "duration": 2278,
+    "duration_display": "37:58",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797378089/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_10_m75.mp3",
+    "surahs": [
+      12,
+      13
+    ]
+  },
+  {
+    "num": 11,
+    "msg_id": 76,
+    "date": "2026-03-04",
+    "title_fr": "Ibrâhîm & Al-Hijr",
+    "title_ar": "سورة إبراهيم و سورة الحجر",
+    "duration": 1340,
+    "duration_display": "22:20",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797378126/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_11_m76.mp3",
+    "surahs": [
+      14,
+      15
+    ]
+  },
+  {
+    "num": 12,
+    "msg_id": 77,
+    "date": "2026-03-04",
+    "title_fr": "An-Nahl & Al-Isrâ’",
+    "title_ar": "سورة النحل و سورة الإسراء",
+    "duration": 2810,
+    "duration_display": "46:50",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797378197/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_12_m77.mp3",
+    "surahs": [
+      16,
+      17
+    ]
+  },
+  {
+    "num": 13,
+    "msg_id": 78,
+    "date": "2026-03-08",
+    "title_fr": "Al-Kahf & Maryam",
+    "title_ar": "سورة الكهف و سورة مريم",
+    "duration": 2147,
+    "duration_display": "35:47",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797378255/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_13_m78.mp3",
+    "surahs": [
+      18,
+      19
+    ]
+  },
+  {
+    "num": 14,
+    "msg_id": 79,
+    "date": "2026-03-08",
+    "title_fr": "Tâ-Hâ & Al-Anbiyâ’",
+    "title_ar": "سورة طه و سورة الأنبياء",
+    "duration": 2127,
+    "duration_display": "35:27",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797378307/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_14_m79.mp3",
+    "surahs": [
+      20,
+      21
+    ]
+  },
+  {
+    "num": 15,
+    "msg_id": 80,
+    "date": "2026-03-08",
+    "title_fr": "De Al-Hajj à An-Nûr",
+    "title_ar": "من أول سورة الحج إلى أخر سورة النور",
+    "duration": 3091,
+    "duration_display": "51:31",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797378402/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_15_m80.mp3",
+    "surahs": [
+      22,
+      23,
+      24
+    ]
+  },
+  {
+    "num": 16,
+    "msg_id": 81,
+    "date": "2026-03-08",
+    "title_fr": "De Al-Furqân à An-Naml",
+    "title_ar": "من أول سورة الفرقان إلى أخر سورة النمل",
+    "duration": 2973,
+    "duration_display": "49:33",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797378474/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_16_m81.mp3",
+    "surahs": [
+      25,
+      26,
+      27
+    ]
+  },
+  {
+    "num": 17,
+    "msg_id": 82,
+    "date": "2026-03-11",
+    "title_fr": "De Al-Qasas à Ar-Rûm",
+    "title_ar": "من أول سورة القصص إلى أخر سورة الروم",
+    "duration": 2733,
+    "duration_display": "45:33",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797378539/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_17_m82.mp3",
+    "surahs": [
+      28,
+      29,
+      30
+    ]
+  },
+  {
+    "num": 18,
+    "msg_id": 83,
+    "date": "2026-03-11",
+    "title_fr": "De Luqmân à Fâtir",
+    "title_ar": "من أول سورة لقمان إلى أخر سورة فاطر",
+    "duration": 3248,
+    "duration_display": "54:08",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797378616/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_18_m83.mp3",
+    "surahs": [
+      31,
+      32,
+      33,
+      34,
+      35
+    ]
+  },
+  {
+    "num": 19,
+    "msg_id": 84,
+    "date": "2026-03-11",
+    "title_fr": "De Yâ-Sîn à Sâd (Dâwûd)",
+    "title_ar": "من أول سورة يس إلى أخر سورة داود",
+    "duration": 2170,
+    "duration_display": "36:10",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797378697/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_19_m84.mp3",
+    "surahs": [
+      36,
+      37,
+      38
+    ]
+  },
+  {
+    "num": 20,
+    "msg_id": 85,
+    "date": "2026-03-11",
+    "title_fr": "De Az-Zumar à Fussilat",
+    "title_ar": "من أول سورة الزمر إلى أخر سورة فصلت",
+    "duration": 2641,
+    "duration_display": "44:01",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797378761/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_20_m85.mp3",
+    "surahs": [
+      39,
+      40,
+      41
+    ]
+  },
+  {
+    "num": 21,
+    "msg_id": 86,
+    "date": "2026-03-12",
+    "title_fr": "De Ash-Shûrâ à Al-Jâthiya",
+    "title_ar": "من أول سورة الشورى إلى أخر سورة الجاثية",
+    "duration": 2182,
+    "duration_display": "36:22",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797378821/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_21_m86.mp3",
+    "surahs": [
+      42,
+      43,
+      44,
+      45
+    ]
+  },
+  {
+    "num": 22,
+    "msg_id": 88,
+    "date": "2026-03-14",
+    "title_fr": "De Al-Ahqâf à At-Tûr",
+    "title_ar": "من أول سورة الأحقاف إلى أخر سورة الطور",
+    "duration": 2725,
+    "duration_display": "45:25",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797378888/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_22_m88.mp3",
+    "surahs": [
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52
+    ]
+  },
+  {
+    "num": 23,
+    "msg_id": 89,
+    "date": "2026-03-14",
+    "title_fr": "De An-Najm à As-Saff",
+    "title_ar": "من أول سورة النجم إلى أخر سورة الصف",
+    "duration": 3234,
+    "duration_display": "53:54",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797378968/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_23_m89.mp3",
+    "surahs": [
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61
+    ]
+  },
+  {
+    "num": 24,
+    "msg_id": 90,
+    "date": "2026-03-14",
+    "title_fr": "De Al-Jumu‘a à Al-Mursalât",
+    "title_ar": "من أول سورة الجمعة إلى أخر سورة المرسلات",
+    "duration": 3479,
+    "duration_display": "57:59",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797379053/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_24_m90.mp3",
+    "surahs": [
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77
+    ]
+  },
+  {
+    "num": 25,
+    "msg_id": 91,
+    "date": "2026-03-14",
+    "title_fr": "De An-Naba’ à An-Nâs (Fin du Coran)",
+    "title_ar": "من أول سورة النبإ إلى أخر القرآن الكريم",
+    "duration": 2317,
+    "duration_display": "38:37",
+    "audio_url": "https://res.cloudinary.com/dcajqzg2h/video/upload/v1797379121/media/audios/coran_recitateurs/serigne_fallou_mbacke_imam/kamil_2026_25_m91.mp3",
+    "surahs": [
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114
+    ]
+  }
+]
