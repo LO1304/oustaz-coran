@@ -10,6 +10,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Palette,
+  FileText,
+  Download,
 } from "lucide-react";
 
 export interface Verse {
@@ -116,6 +118,7 @@ export default function QuranReciterReader({
   onNextSurah,
 }: QuranReciterReaderProps) {
   const [riwaya, setRiwaya] = useState<"warsh" | "hafs">(defaultRiwaya);
+  const [viewMode, setViewMode] = useState<"text" | "pdf">("text");
   const [theme, setTheme] = useState<MushafTheme>("parchemin");
   const [fontSize, setFontSize] = useState<number>(30);
   const [hideText, setHideText] = useState(false);
@@ -444,6 +447,43 @@ export default function QuranReciterReader({
           )}
 
           <div className="flex flex-wrap items-center gap-3">
+            {/* View Mode: Text vs Kamil PDF */}
+            <div className="flex rounded-full border border-stone-300 bg-white/80 p-0.5 text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => setViewMode("text")}
+                className={`rounded-full px-3 py-1 transition cursor-pointer ${
+                  viewMode === "text"
+                    ? "bg-amber-600 text-white shadow-sm"
+                    : "text-stone-700"
+                }`}
+              >
+                Texte
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("pdf")}
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-1 transition cursor-pointer ${
+                  viewMode === "pdf"
+                    ? "bg-amber-600 text-white shadow-sm"
+                    : "text-stone-700"
+                }`}
+              >
+                <FileText className="h-3 w-3" />
+                Kamil PDF
+              </button>
+            </div>
+
+            <a
+              href="/kamilou_warsh.pdf"
+              download="Kamil_Darou_Minane_Warsh.pdf"
+              className="btn-tactile inline-flex items-center gap-1 rounded-full border border-emerald-600 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+              title="Télécharger le Kamil de Darou Minane en PDF pour le lire hors ligne"
+            >
+              <Download className="h-3 w-3" />
+              PDF
+            </a>
+
             {/* Theme Swatches */}
             <div className="flex items-center gap-1.5">
               <Palette className={`h-3.5 w-3.5 ${t.subtext}`} />
@@ -497,70 +537,96 @@ export default function QuranReciterReader({
         )}
       </div>
 
-      {/* Basmalah */}
-      {showBasmalah && (
-        <div
-          dir="rtl"
-          className={`mb-5 text-center text-2xl sm:text-3xl font-normal ${t.verseNum}`}
-          style={{
-            fontFamily:
-              "var(--font-scheherazade), var(--font-arabic), var(--font-amiri), serif",
-          }}
-        >
-          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-        </div>
-      )}
-
-      {/* Fluid Mushaf-style Reading Area */}
-      <div
-        dir="rtl"
-        className={`text-right ${t.text}`}
-        style={{
-          fontSize: `${fontSize}px`,
-          lineHeight: 2.35,
-          fontFamily:
-            "var(--font-scheherazade), var(--font-arabic), var(--font-amiri), serif",
-        }}
-      >
-        {verses.map((v, idx) => {
-          const isCurrent = playingIndex === idx;
-          const isPeeked = peekedVerses[v.numberInSurah];
-          const displayText =
-            riwaya === "warsh"
-              ? v.textWarsh || v.text
-              : v.textHafs || v.text;
-
-          return (
-            <span
-              key={v.numberInSurah}
-              onClick={() => {
-                if (hideText && !isPeeked) {
-                  setPeekedVerses((p) => ({ ...p, [v.numberInSurah]: true }));
-                } else {
-                  playVerseAt(idx, false);
-                }
-              }}
-              className={`inline rounded-xl px-1.5 py-0.5 transition cursor-pointer ${
-                isCurrent ? t.highlight : t.hover
-              }`}
-              title={`Écouter le verset ${v.numberInSurah}`}
-            >
-              <span
-                className={
-                  hideText && !isPeeked
-                    ? "blur-md select-none opacity-30 transition"
-                    : ""
-                }
-              >
-                {displayText}
-              </span>{" "}
-              <span className={`inline-block ${t.verseNum} text-[0.82em] mx-1 font-normal`}>
-                ﴿{toArabicNumber(v.numberInSurah)}﴾
-              </span>{" "}
+      {/* Kamil PDF Viewer OR Fluid Mushaf-style Reading Area */}
+      {viewMode === "pdf" ? (
+        <div className="animate-fade-up space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-950">
+            <span>
+              📖 <strong>Kamil de Darou Minane (Warsh)</strong> — Version PDF officielle
             </span>
-          );
-        })}
-      </div>
+            <a
+              href="/kamilou_warsh.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline text-emerald-800"
+            >
+              Ouvrir en plein écran ↗
+            </a>
+          </div>
+          <iframe
+            src="/kamilou_warsh.pdf"
+            title="Kamil de Darou Minane (Warsh)"
+            className="h-[70vh] w-full rounded-2xl border border-stone-200 bg-white"
+          />
+        </div>
+      ) : (
+        <>
+          {/* Basmalah */}
+          {showBasmalah && (
+            <div
+              dir="rtl"
+              className={`mb-5 text-center text-2xl sm:text-3xl font-normal ${t.verseNum}`}
+              style={{
+                fontFamily:
+                  "var(--font-scheherazade), var(--font-arabic), var(--font-amiri), serif",
+              }}
+            >
+              بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </div>
+          )}
+
+          {/* Fluid Mushaf-style Reading Area */}
+          <div
+            dir="rtl"
+            className={`text-right ${t.text}`}
+            style={{
+              fontSize: `${fontSize}px`,
+              lineHeight: 2.35,
+              fontFamily:
+                "var(--font-scheherazade), var(--font-arabic), var(--font-amiri), serif",
+            }}
+          >
+            {verses.map((v, idx) => {
+              const isCurrent = playingIndex === idx;
+              const isPeeked = peekedVerses[v.numberInSurah];
+              const displayText =
+                riwaya === "warsh"
+                  ? v.textWarsh || v.text
+                  : v.textHafs || v.text;
+
+              return (
+                <span
+                  key={v.numberInSurah}
+                  onClick={() => {
+                    if (hideText && !isPeeked) {
+                      setPeekedVerses((p) => ({ ...p, [v.numberInSurah]: true }));
+                    } else {
+                      playVerseAt(idx, false);
+                    }
+                  }}
+                  className={`inline rounded-xl px-1.5 py-0.5 transition cursor-pointer ${
+                    isCurrent ? t.highlight : t.hover
+                  }`}
+                  title={`Écouter le verset ${v.numberInSurah}`}
+                >
+                  <span
+                    className={
+                      hideText && !isPeeked
+                        ? "blur-md select-none opacity-30 transition"
+                        : ""
+                    }
+                  >
+                    {displayText}
+                  </span>{" "}
+                  <span className={`inline-block ${t.verseNum} text-[0.82em] mx-1 font-normal`}>
+                    ﴿{toArabicNumber(v.numberInSurah)}﴾
+                  </span>{" "}
+                </span>
+              );
+            })}
+          </div>
+        </>
+      )}
 
       {/* Bottom Prev / Next Surah Navigation */}
       {(onPrevSurah || onNextSurah) && (

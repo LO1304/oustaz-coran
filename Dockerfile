@@ -8,7 +8,7 @@ RUN npm install --no-audit --no-fund
 
 # Build Next.js standalone
 COPY . .
-RUN npm run build
+RUN NODE_OPTIONS="--max-old-space-size=2048" npm run build
 
 # Production runner
 FROM node:22-slim AS runner
