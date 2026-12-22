@@ -18,7 +18,7 @@ export function getDb(): DatabaseSync {
   if (!globalThis.__oustazDb) {
     const db = new DatabaseSync(DB_PATH);
     db.exec(`
-      PRAGMA journal_mode = WAL;
+      PRAGMA journal_mode = DELETE;
       PRAGMA foreign_keys = ON;
 
       CREATE TABLE IF NOT EXISTS sessions (
