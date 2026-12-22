@@ -11,6 +11,8 @@ import {
   Volume2,
   ArrowLeft,
   Award,
+  Mic,
+  Library,
 } from "lucide-react";
 import AudioRecorder from "@/components/AudioRecorder";
 import QuranReciterReader, { type Verse } from "@/components/QuranReciterReader";
@@ -43,6 +45,7 @@ interface SubmissionData {
   id: string;
   session_item_id: string | null;
   student_name: string;
+  student_whatsapp: string | null;
   audio_path: string | null;
   note: string | null;
   status: "pending" | "excellent" | "validated" | "review_hifz" | "review_tajwid";
@@ -145,7 +148,9 @@ export default function StudentSessionPage({
 
   const getItemStatus = (itemId: string): SubmissionData["status"] | null => {
     const itemSubs = submissions.filter(
-      (s) => s.session_item_id === itemId || (!s.session_item_id && items.length === 1)
+      (s) =>
+        s.session_item_id === itemId ||
+        (!s.session_item_id && items.length === 1)
     );
     if (itemSubs.some((s) => s.status === "excellent")) return "excellent";
     if (itemSubs.some((s) => s.status === "validated")) return "validated";
@@ -219,23 +224,23 @@ export default function StudentSessionPage({
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-stone-500">
-        Chargement de la séance...
+      <div className="bg-arabesque flex min-h-screen items-center justify-center text-[#0f2942] font-semibold">
+        Chargement de votre leçon...
       </div>
     );
   }
 
   if (notFound || !session) {
     return (
-      <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-6 text-center">
-        <AlertCircle className="mb-3 h-12 w-12 text-amber-600" />
-        <h1 className="text-xl font-bold text-stone-900">Séance introuvable</h1>
-        <p className="mt-2 text-sm text-stone-600">
+      <div className="bg-arabesque mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-6 text-center">
+        <AlertCircle className="mb-3 h-12 w-12 text-[#c6922c]" />
+        <h1 className="text-xl font-bold text-[#0f2942]">Séance introuvable</h1>
+        <p className="mt-2 text-sm text-[#6b5a42]">
           Vérifiez le lien ou le code envoyé par votre Oustaz.
         </p>
         <Link
           href="/"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#0f2942] px-5 py-2.5 text-sm font-semibold text-[#f7e7c4]"
         >
           <ArrowLeft className="h-4 w-4" />
           Retour à l&apos;accueil
@@ -245,319 +250,357 @@ export default function StudentSessionPage({
   }
 
   const reciterName =
-    RECITERS.find((r) => r.id === session.reciter_id)?.name || "Récitateur";
+    RECITERS.find((r) => r.id === session.reciter_id)?.name ||
+    "Kamil de Darou Minane";
   const progressPercent =
     items.length > 0 ? Math.round((masteredCount / items.length) * 100) : 0;
+  const lessonSurahNumbers = items
+    .map((it) => it.surah_number)
+    .filter((n) => n > 0);
 
   return (
-    <main className="animate-fade-up mx-auto max-w-3xl px-4 py-8 sm:px-6">
-      {/* Header */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">
-            <BookOpen className="h-3.5 w-3.5" />
-            Séance #{session.code.toUpperCase()}
-          </span>
-          <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-stone-900">
-            {session.title}
-          </h1>
-          {activeItem && (
-            <p className="mt-1 text-sm text-stone-600">
-              {activeItem.surah_name} — Versets {activeItem.ayah_start} à{" "}
-              {activeItem.ayah_end}
-            </p>
-          )}
-        </div>
-      </div>
-
-      {/* Multi-Surah Parcours Progress & Selector */}
-      {items.length > 1 && (
-        <section className="mb-6 rounded-2xl border border-stone-200 bg-white p-4 sm:p-5 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-stone-900">
-              <Award className="h-4 w-4 text-emerald-700" />
-              Votre parcours ({items.length} sourates)
-            </div>
-            <span className="text-xs font-semibold text-emerald-800">
-              {masteredCount} / {items.length} maîtrisée{masteredCount > 1 ? "s" : ""} ({progressPercent}%)
+    <div className="bg-arabesque min-h-screen pb-24">
+      <main className="animate-fade-up mx-auto max-w-3xl px-4 py-6 sm:px-6">
+        {/* Top Header */}
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c6922c]/60 bg-[#fbf4e4] px-3 py-1 text-xs font-bold text-[#0f2942]">
+              <BookOpen className="h-3.5 w-3.5 text-[#c6922c]" />
+              Leçon #{session.code.toUpperCase()}
             </span>
+            <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-[#0f2942]">
+              {session.title}
+            </h1>
+            {activeItem && (
+              <p className="mt-1 text-sm text-[#6b5a42]">
+                {activeItem.surah_name} — Versets {activeItem.ayah_start} à{" "}
+                {activeItem.ayah_end}
+              </p>
+            )}
           </div>
 
-          <div className="h-2 w-full overflow-hidden rounded-full bg-stone-100 mb-4">
-            <div
-              className="h-full rounded-full bg-emerald-600 transition-all duration-500"
-              style={{ width: `${progressPercent}%` }}
+          <Link
+            href="/coran"
+            className="btn-tactile inline-flex items-center gap-1.5 rounded-full border border-[#c6922c]/60 bg-[#fbf4e4] px-3.5 py-2 text-xs font-semibold text-[#0f2942]"
+          >
+            <Library className="h-3.5 w-3.5 text-[#c6922c]" />
+            Coran Complet
+          </Link>
+        </div>
+
+        {/* Multi-Surah Parcours */}
+        {items.length > 1 && (
+          <section
+            id="parcours"
+            className="mushaf-frame mb-6 rounded-2xl border border-[#c6922c]/50 bg-[#fbf4e4] p-4 sm:p-5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#0f2942]">
+                <Award className="h-4 w-4 text-[#c6922c]" />
+                Programme ({items.length} sourates)
+              </div>
+              <span className="text-xs font-bold text-[#9a6b16]">
+                {masteredCount} / {items.length} maîtrisée
+                {masteredCount > 1 ? "s" : ""} ({progressPercent}%)
+              </span>
+            </div>
+
+            <div className="h-2 w-full overflow-hidden rounded-full bg-white/80 mb-4">
+              <div
+                className="h-full rounded-full bg-[#c6922c] transition-all duration-500"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {items.map((it, idx) => {
+                const isSelected = activeItem?.id === it.id;
+                const st = getItemStatus(it.id);
+                const isMastered = st === "validated" || st === "excellent";
+                const needsReview = st === "review_hifz" || st === "review_tajwid";
+
+                return (
+                  <button
+                    key={it.id}
+                    type="button"
+                    onClick={() => {
+                      setAutoPlayNext(false);
+                      setSelectedItemId(it.id);
+                      setSubmittedSuccess(false);
+                    }}
+                    className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer ${
+                      isSelected
+                        ? "border-[#0f2942] bg-[#0f2942] text-[#f7e7c4] shadow-sm"
+                        : isMastered
+                          ? "border-emerald-300 bg-emerald-50 text-emerald-900"
+                          : needsReview
+                            ? "border-amber-300 bg-amber-50 text-amber-900"
+                            : "border-[#c6922c]/40 bg-white text-[#1a1612]"
+                    }`}
+                  >
+                    <span>
+                      {idx + 1}. {it.surah_name.split(" (")[0]}
+                    </span>
+                    {isMastered && <span>✓</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* Instructions & Oustaz Audio Model */}
+        {(session.instructions || session.teacher_audio_path) && (
+          <div className="mb-6 rounded-2xl border border-[#c6922c]/50 bg-[#0f2942] p-4 sm:p-5 text-[#f7e7c4]">
+            {session.instructions && (
+              <p className="text-sm leading-relaxed">
+                <strong className="text-[#e5b84b]">Consigne de l&apos;Oustaz :</strong>{" "}
+                {session.instructions}
+              </p>
+            )}
+            {session.teacher_audio_path && (
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#e5b84b]">
+                  <Volume2 className="h-4 w-4" />
+                  Audio de l&apos;Oustaz :
+                </span>
+                <audio
+                  controls
+                  src={`/api/audio/${session.teacher_audio_path}`}
+                  className="h-9 max-w-full"
+                />
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Quran Reader with Exact Lesson PDF */}
+        {activeItem && activeItem.verses.length > 0 && (
+          <div id="mushaf" className="mb-6">
+            <QuranReciterReader
+              key={activeItem.id}
+              verses={activeItem.verses}
+              surahNumber={activeItem.surah_number}
+              surahName={activeItem.surah_name}
+              reciterName={reciterName}
+              lessonSurahNumbers={lessonSurahNumbers}
+              autoPlay={autoPlayNext}
+              onSurahEnded={
+                resolvedIndex + 1 < items.length
+                  ? () => {
+                      setAutoPlayNext(true);
+                      setSelectedItemId(items[resolvedIndex + 1].id);
+                    }
+                  : undefined
+              }
+              onPrevSurah={
+                resolvedIndex > 0
+                  ? () => {
+                      setAutoPlayNext(false);
+                      setSelectedItemId(items[resolvedIndex - 1].id);
+                    }
+                  : undefined
+              }
+              onNextSurah={
+                resolvedIndex + 1 < items.length
+                  ? () => {
+                      setAutoPlayNext(false);
+                      setSelectedItemId(items[resolvedIndex + 1].id);
+                    }
+                  : undefined
+              }
             />
           </div>
+        )}
 
-          <div className="flex flex-wrap gap-2">
-            {items.map((it, idx) => {
-              const isSelected = activeItem?.id === it.id;
-              const st = getItemStatus(it.id);
-              const isMastered = st === "validated" || st === "excellent";
-              const needsReview = st === "review_hifz" || st === "review_tajwid";
+        {/* Custom Text */}
+        {session.custom_text && (
+          <div className="mb-6 rounded-2xl border border-[#c6922c]/40 bg-white p-5 shadow-sm">
+            <p className="whitespace-pre-wrap text-base text-stone-800 leading-relaxed">
+              {session.custom_text}
+            </p>
+          </div>
+        )}
 
+        {/* Student Submission Form */}
+        <section
+          id="reciter"
+          className="mushaf-frame mb-8 rounded-3xl border border-[#c6922c]/50 bg-[#fbf4e4] p-5 sm:p-7"
+        >
+          <h2 className="text-lg font-bold text-[#0f2942]">
+            Envoyer ma récitation
+            {activeItem ? ` — ${activeItem.surah_name.split(" (")[0]}` : ""}
+          </h2>
+          <p className="mt-1 text-xs text-[#6b5a42]">
+            Enregistrez votre voix puis envoyez à votre Oustaz.
+          </p>
+
+          {submittedSuccess && (
+            <div className="animate-pop mt-4 flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-sm text-emerald-800">
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700" />
+              <span>
+                BarakAllahu fik ! Votre récitation a bien été envoyée à votre
+                Oustaz.
+              </span>
+            </div>
+          )}
+
+          {errorMsg && (
+            <div className="mt-4 rounded-xl bg-red-50 border border-red-200 p-3 text-sm text-red-700">
+              {errorMsg}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wide text-[#5c4f3d] mb-1.5">
+                  Votre Prénom *
+                </label>
+                <input
+                  type="text"
+                  value={studentName}
+                  onChange={(e) => setStudentName(e.target.value)}
+                  onBlur={() => refreshSubmissions(studentName)}
+                  placeholder="Ex : Bilal, Amina..."
+                  className="w-full rounded-xl border border-[#c6922c]/40 bg-white px-4 py-2.5 text-sm focus:border-[#0f2942] focus:outline-none"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wide text-[#5c4f3d] mb-1.5">
+                  Numéro WhatsApp (pour la notification)
+                </label>
+                <input
+                  type="tel"
+                  value={studentWhatsapp}
+                  onChange={(e) => setStudentWhatsapp(e.target.value)}
+                  placeholder="Ex : +221 77 123 45 67"
+                  className="w-full rounded-xl border border-[#c6922c]/40 bg-white px-4 py-2.5 text-sm focus:border-[#0f2942] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wide text-[#5c4f3d] mb-1.5">
+                Enregistrement vocal
+              </label>
+              <AudioRecorder onRecordingComplete={setAudioBlob} />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wide text-[#5c4f3d] mb-1.5">
+                Note ou question pour l&apos;Oustaz (optionnel)
+              </label>
+              <textarea
+                rows={2}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder="Ex : J'ai eu du mal sur le verset 4..."
+                className="w-full rounded-xl border border-[#c6922c]/40 bg-white px-4 py-2.5 text-sm focus:border-[#0f2942] focus:outline-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="btn-tactile flex w-full items-center justify-center gap-2 rounded-full bg-[#0f2942] px-6 py-3.5 text-sm font-semibold text-[#f7e7c4] shadow hover:bg-[#163859] disabled:opacity-60 cursor-pointer"
+            >
+              <Send className="h-4 w-4 text-[#e5b84b]" />
+              {submitting ? "Envoi en cours..." : "Envoyer ma récitation"}
+            </button>
+          </form>
+        </section>
+
+        {/* Student's Previous Submissions */}
+        {submissions.length > 0 && (
+          <section id="suivi" className="space-y-3">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-[#5c4f3d]">
+              Mes envois & retours de l&apos;Oustaz
+            </h3>
+            {submissions.map((sub) => {
+              const badge = STATUS_BADGE[sub.status] || STATUS_BADGE.pending;
+              const itemObj = items.find((it) => it.id === sub.session_item_id);
               return (
-                <button
-                  key={it.id}
-                  type="button"
-                  onClick={() => {
-                    setAutoPlayNext(false);
-                    setSelectedItemId(it.id);
-                    setSubmittedSuccess(false);
-                  }}
-                  className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
-                    isSelected
-                      ? "border-emerald-700 bg-emerald-700 text-white shadow-sm"
-                      : isMastered
-                        ? "border-emerald-200 bg-emerald-50 text-emerald-800 hover:border-emerald-400"
-                        : needsReview
-                          ? "border-amber-300 bg-amber-50 text-amber-900 hover:border-amber-400"
-                          : "border-stone-200 bg-stone-50 text-stone-700 hover:border-stone-300"
-                  }`}
+                <div
+                  key={sub.id}
+                  className="rounded-2xl border border-[#c6922c]/40 bg-white p-4 shadow-sm"
                 >
-                  <span>
-                    {idx + 1}. {it.surah_name.split(" (")[0]} (v.{it.ayah_start}-{it.ayah_end})
-                  </span>
-                  {isMastered && <span>✓</span>}
-                  {needsReview && !isSelected && <span>•</span>}
-                </button>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
+                      <Clock className="h-3.5 w-3.5" />
+                      {new Date(sub.created_at).toLocaleString("fr-FR")}
+                      {itemObj && (
+                        <span className="rounded-md bg-[#fbf4e4] px-2 py-0.5 font-semibold text-[#0f2942]">
+                          {itemObj.surah_name.split(" (")[0]}
+                        </span>
+                      )}
+                    </div>
+                    <span
+                      className={`rounded-full px-3 py-1 text-xs font-semibold ${badge.className}`}
+                    >
+                      {badge.label}
+                    </span>
+                  </div>
+
+                  {sub.audio_path && (
+                    <audio
+                      controls
+                      src={`/api/audio/${sub.audio_path}`}
+                      className="mt-3 h-9 w-full"
+                    />
+                  )}
+
+                  {sub.note && (
+                    <p className="mt-2 text-xs text-stone-600">
+                      <strong>Ma note :</strong> {sub.note}
+                    </p>
+                  )}
+
+                  {(sub.teacher_feedback || sub.teacher_audio_path) && (
+                    <div className="mt-3 rounded-xl bg-[#fbf4e4] border border-[#c6922c]/40 p-3">
+                      <p className="text-xs font-bold text-[#0f2942]">
+                        Correction de l&apos;Oustaz :
+                      </p>
+                      {sub.teacher_feedback && (
+                        <p className="mt-1 text-sm text-[#1a1612]">
+                          {sub.teacher_feedback}
+                        </p>
+                      )}
+                      {sub.teacher_audio_path && (
+                        <audio
+                          controls
+                          src={`/api/audio/${sub.teacher_audio_path}`}
+                          className="mt-2 h-8 w-full"
+                        />
+                      )}
+                    </div>
+                  )}
+                </div>
               );
             })}
-          </div>
-        </section>
-      )}
-
-      {/* Instructions & Oustaz Audio Model */}
-      {(session.instructions || session.teacher_audio_path) && (
-        <div className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
-          {session.instructions && (
-            <p className="text-sm text-emerald-950 leading-relaxed">
-              <strong className="font-semibold">Consigne de l&apos;Oustaz :</strong>{" "}
-              {session.instructions}
-            </p>
-          )}
-          {session.teacher_audio_path && (
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
-                <Volume2 className="h-4 w-4" />
-                Audio modèle de l&apos;Oustaz :
-              </span>
-              <audio
-                controls
-                src={`/api/audio/${session.teacher_audio_path}`}
-                className="h-9 max-w-full"
-              />
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Quran Reader with Verse-by-Verse Reciter & Hifz Mode */}
-      {activeItem && activeItem.verses.length > 0 && (
-        <div className="mb-6">
-          <QuranReciterReader
-            key={activeItem.id}
-            verses={activeItem.verses}
-            surahNumber={activeItem.surah_number}
-            surahName={activeItem.surah_name}
-            reciterName={reciterName}
-            autoPlay={autoPlayNext}
-            onSurahEnded={
-              resolvedIndex + 1 < items.length
-                ? () => {
-                    setAutoPlayNext(true);
-                    setSelectedItemId(items[resolvedIndex + 1].id);
-                  }
-                : undefined
-            }
-            onPrevSurah={
-              resolvedIndex > 0
-                ? () => {
-                    setAutoPlayNext(false);
-                    setSelectedItemId(items[resolvedIndex - 1].id);
-                  }
-                : undefined
-            }
-            onNextSurah={
-              resolvedIndex + 1 < items.length
-                ? () => {
-                    setAutoPlayNext(false);
-                    setSelectedItemId(items[resolvedIndex + 1].id);
-                  }
-                : undefined
-            }
-          />
-        </div>
-      )}
-
-      {/* Custom Text if any */}
-      {session.custom_text && (
-        <div className="mb-6 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-          <p className="whitespace-pre-wrap text-base text-stone-800 leading-relaxed">
-            {session.custom_text}
-          </p>
-        </div>
-      )}
-
-      {/* Student Submission Form */}
-      <section className="mb-8 rounded-3xl border border-stone-200 bg-white p-5 sm:p-7 shadow-sm">
-        <h2 className="text-lg font-bold text-stone-900">
-          Envoyer ma récitation
-          {activeItem ? ` — ${activeItem.surah_name.split(" (")[0]}` : ""}
-        </h2>
-        <p className="mt-1 text-xs text-stone-500">
-          Écoutez le récitateur verset par verset ci-dessus si besoin, puis
-          enregistrez votre voix.
-        </p>
-
-        {submittedSuccess && (
-          <div className="mt-4 flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-sm text-emerald-800">
-            <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700" />
-            <span>
-              BarakAllahu fik ! Votre récitation a bien été envoyée à votre
-              Oustaz.
-            </span>
-          </div>
+          </section>
         )}
+      </main>
 
-        {errorMsg && (
-          <div className="mt-4 rounded-xl bg-red-50 border border-red-200 p-3 text-sm text-red-700">
-            {errorMsg}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1.5">
-                Votre Prénom *
-              </label>
-              <input
-                type="text"
-                value={studentName}
-                onChange={(e) => setStudentName(e.target.value)}
-                onBlur={() => refreshSubmissions(studentName)}
-                placeholder="Ex : Bilal, Amina..."
-                className="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-2.5 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
-                required
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1.5">
-                Numéro WhatsApp (pour la notification)
-              </label>
-              <input
-                type="tel"
-                value={studentWhatsapp}
-                onChange={(e) => setStudentWhatsapp(e.target.value)}
-                placeholder="Ex : +221 77 123 45 67"
-                className="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-2.5 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1.5">
-              Enregistrement vocal
-            </label>
-            <AudioRecorder onRecordingComplete={setAudioBlob} />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1.5">
-              Note ou question pour l&apos;Oustaz (optionnel)
-            </label>
-            <textarea
-              rows={2}
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              placeholder="Ex : J'ai eu du mal sur le verset 4..."
-              className="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-2.5 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-emerald-700 px-6 py-3.5 text-sm font-semibold text-white shadow hover:bg-emerald-800 disabled:opacity-60 transition cursor-pointer"
-          >
-            <Send className="h-4 w-4" />
-            {submitting ? "Envoi en cours..." : "Envoyer ma récitation"}
-          </button>
-        </form>
-      </section>
-
-      {/* Student's Previous Submissions & Oustaz Feedback */}
-      {submissions.length > 0 && (
-        <section className="space-y-3">
-          <h3 className="text-sm font-bold uppercase tracking-wide text-stone-600">
-            Mes envois & retours de l&apos;Oustaz
-          </h3>
-          {submissions.map((sub) => {
-            const badge = STATUS_BADGE[sub.status] || STATUS_BADGE.pending;
-            const itemObj = items.find((it) => it.id === sub.session_item_id);
-            return (
-              <div
-                key={sub.id}
-                className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
-                    <Clock className="h-3.5 w-3.5" />
-                    {new Date(sub.created_at).toLocaleString("fr-FR")}
-                    {itemObj && (
-                      <span className="rounded-md bg-stone-100 px-2 py-0.5 font-medium text-stone-700">
-                        {itemObj.surah_name.split(" (")[0]} (v.{itemObj.ayah_start}-{itemObj.ayah_end})
-                      </span>
-                    )}
-                  </div>
-                  <span
-                    className={`rounded-full px-3 py-1 text-xs font-semibold ${badge.className}`}
-                  >
-                    {badge.label}
-                  </span>
-                </div>
-
-                {sub.audio_path && (
-                  <audio
-                    controls
-                    src={`/api/audio/${sub.audio_path}`}
-                    className="mt-3 h-9 w-full"
-                  />
-                )}
-
-                {sub.note && (
-                  <p className="mt-2 text-xs text-stone-600">
-                    <strong>Ma note :</strong> {sub.note}
-                  </p>
-                )}
-
-                {(sub.teacher_feedback || sub.teacher_audio_path) && (
-                  <div className="mt-3 rounded-xl bg-emerald-50 border border-emerald-200 p-3">
-                    <p className="text-xs font-bold text-emerald-900">
-                      Correction de l&apos;Oustaz :
-                    </p>
-                    {sub.teacher_feedback && (
-                      <p className="mt-1 text-sm text-emerald-950">
-                        {sub.teacher_feedback}
-                      </p>
-                    )}
-                    {sub.teacher_audio_path && (
-                      <audio
-                        controls
-                        src={`/api/audio/${sub.teacher_audio_path}`}
-                        className="mt-2 h-8 w-full"
-                      />
-                    )}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </section>
-      )}
-    </main>
+      {/* Mobile Sticky Bottom Navigation */}
+      <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#c6922c]/40 bg-[#0f2942] px-3 py-2 text-[#f7e7c4] sm:hidden">
+        <div className="mx-auto flex max-w-md items-center justify-around text-[11px] font-semibold">
+          <a href="#mushaf" className="flex flex-col items-center gap-0.5 py-1">
+            <BookOpen className="h-4 w-4 text-[#e5b84b]" />
+            <span>Ma Leçon</span>
+          </a>
+          <a href="#reciter" className="flex flex-col items-center gap-0.5 py-1">
+            <Mic className="h-4 w-4 text-[#e5b84b]" />
+            <span>Réciter</span>
+          </a>
+          <Link href="/coran" className="flex flex-col items-center gap-0.5 py-1">
+            <Library className="h-4 w-4 text-[#e5b84b]" />
+            <span>Coran</span>
+          </Link>
+        </div>
+      </nav>
+    </div>
   );
 }

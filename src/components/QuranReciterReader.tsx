@@ -24,7 +24,7 @@ export interface Verse {
   audioEnd?: number;
 }
 
-type MushafTheme = "parchemin" | "clair" | "emeraude" | "nuit";
+type MushafTheme = "touba" | "qadr" | "emeraude" | "papier";
 
 const THEMES: Record<
   MushafTheme,
@@ -38,51 +38,56 @@ const THEMES: Record<
     hover: string;
     subtext: string;
     swatch: string;
+    cartouche: string;
   }
 > = {
-  parchemin: {
-    label: "Parchemin",
-    card: "bg-[#fcf8ef]",
-    border: "border-amber-200",
-    text: "text-stone-900",
-    verseNum: "text-amber-700",
-    highlight: "bg-amber-200/80 text-stone-950",
-    hover: "hover:bg-amber-100/70",
-    subtext: "text-stone-500",
-    swatch: "bg-[#fcf8ef] border-amber-400",
+  touba: {
+    label: "Manuscrit de Touba",
+    card: "bg-[#fbf4e4]",
+    border: "border-[#c6922c]/70",
+    text: "text-[#1a1612]",
+    verseNum: "text-[#9a6b16]",
+    highlight: "bg-[#c6922c]/25 text-[#0f2942]",
+    hover: "hover:bg-[#c6922c]/12",
+    subtext: "text-[#6b5a42]",
+    swatch: "bg-[#fbf4e4] border-[#c6922c]",
+    cartouche: "bg-[#0f2942] text-[#f7e7c4] border-[#c6922c]",
   },
-  clair: {
-    label: "Blanc",
+  qadr: {
+    label: "Nuit de Qadr",
+    card: "bg-[#0b1528]",
+    border: "border-[#d4af37]/60",
+    text: "text-[#f5efe2]",
+    verseNum: "text-[#e5b84b]",
+    highlight: "bg-[#e5b84b]/25 text-white",
+    hover: "hover:bg-white/10",
+    subtext: "text-slate-300",
+    swatch: "bg-[#0b1528] border-[#e5b84b]",
+    cartouche: "bg-[#152544] text-[#f5d57a] border-[#e5b84b]/60",
+  },
+  emeraude: {
+    label: "Émeraude Royale",
+    card: "bg-[#edf5ef]",
+    border: "border-[#0b4f3a]/50",
+    text: "text-[#0b2e22]",
+    verseNum: "text-[#0b4f3a]",
+    highlight: "bg-[#0b4f3a]/15 text-[#062118]",
+    hover: "hover:bg-[#0b4f3a]/10",
+    subtext: "text-[#2c5c4b]",
+    swatch: "bg-[#d5ebd9] border-[#0b4f3a]",
+    cartouche: "bg-[#0b4f3a] text-[#f6efe2] border-[#c6922c]",
+  },
+  papier: {
+    label: "Papier Pur",
     card: "bg-white",
-    border: "border-stone-200",
+    border: "border-stone-300",
     text: "text-zinc-950",
-    verseNum: "text-emerald-700",
-    highlight: "bg-emerald-100 text-zinc-950",
+    verseNum: "text-[#0f2942]",
+    highlight: "bg-amber-100 text-zinc-950",
     hover: "hover:bg-stone-100",
     subtext: "text-stone-500",
     swatch: "bg-white border-stone-400",
-  },
-  emeraude: {
-    label: "Mushaf Vert",
-    card: "bg-[#f1f7f3]",
-    border: "border-emerald-200",
-    text: "text-emerald-950",
-    verseNum: "text-amber-700",
-    highlight: "bg-emerald-200/80 text-emerald-950",
-    hover: "hover:bg-emerald-100/70",
-    subtext: "text-emerald-800/70",
-    swatch: "bg-[#d8efe0] border-emerald-600",
-  },
-  nuit: {
-    label: "Nuit",
-    card: "bg-slate-900",
-    border: "border-slate-700",
-    text: "text-slate-100",
-    verseNum: "text-amber-400",
-    highlight: "bg-amber-500/25 text-white",
-    hover: "hover:bg-slate-800",
-    subtext: "text-slate-400",
-    swatch: "bg-slate-900 border-slate-500",
+    cartouche: "bg-stone-900 text-white border-stone-700",
   },
 };
 
@@ -92,6 +97,7 @@ interface QuranReciterReaderProps {
   surahName?: string;
   reciterName?: string;
   defaultRiwaya?: "warsh" | "hafs";
+  lessonSurahNumbers?: number[];
   autoPlay?: boolean;
   onSurahEnded?: () => void;
   onPrevSurah?: () => void;
@@ -112,6 +118,7 @@ export default function QuranReciterReader({
   surahName,
   reciterName,
   defaultRiwaya = "warsh",
+  lessonSurahNumbers,
   autoPlay = false,
   onSurahEnded,
   onPrevSurah,
@@ -119,7 +126,7 @@ export default function QuranReciterReader({
 }: QuranReciterReaderProps) {
   const [riwaya, setRiwaya] = useState<"warsh" | "hafs">(defaultRiwaya);
   const [viewMode, setViewMode] = useState<"text" | "pdf">("text");
-  const [theme, setTheme] = useState<MushafTheme>("parchemin");
+  const [theme, setTheme] = useState<MushafTheme>("touba");
   const [fontSize, setFontSize] = useState<number>(30);
   const [hideText, setHideText] = useState(false);
   const [peekedVerses, setPeekedVerses] = useState<Record<number, boolean>>({});
@@ -156,7 +163,7 @@ export default function QuranReciterReader({
     if (typeof navigator !== "undefined" && "mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: surahName || "Récitation du Coran",
-        artist: reciterName || "OustazCoran",
+        artist: reciterName || "Kamil de Darou Minane",
         album: "OustazCoran",
       });
       navigator.mediaSession.setActionHandler("play", () => {
@@ -240,7 +247,10 @@ export default function QuranReciterReader({
     audio.playbackRate = playbackRate;
 
     const startPlay = () => {
-      if (verse.audioStart !== undefined && Math.abs(audio.currentTime - startOffset) > 0.5) {
+      if (
+        verse.audioStart !== undefined &&
+        Math.abs(audio.currentTime - startOffset) > 0.5
+      ) {
         audio.currentTime = startOffset;
       }
       audio.play().catch(() => {
@@ -332,36 +342,73 @@ export default function QuranReciterReader({
   const hasBothRiwayat = verses.some((v) => v.textWarsh && v.textHafs);
   const t = THEMES[theme];
   const showBasmalah =
-    surahNumber && surahNumber !== 1 && surahNumber !== 9 && verses[0]?.numberInSurah === 1;
+    surahNumber &&
+    surahNumber !== 1 &&
+    surahNumber !== 9 &&
+    verses[0]?.numberInSurah === 1;
+
+  const surahsForPdf =
+    lessonSurahNumbers && lessonSurahNumbers.length > 0
+      ? lessonSurahNumbers
+      : surahNumber
+        ? [surahNumber]
+        : [];
+  const pdfQuery =
+    surahsForPdf.length > 0 ? `?surahs=${surahsForPdf.join(",")}` : "";
+  const pdfViewUrl = `/api/kamil-pdf${pdfQuery}`;
+  const pdfDownloadUrl = `/api/kamil-pdf${pdfQuery ? `${pdfQuery}&download=1` : "?download=1"}`;
 
   return (
     <div
-      className={`animate-fade-up rounded-3xl border ${t.border} ${t.card} p-4 sm:p-8 shadow-sm transition-colors duration-200`}
+      className={`animate-fade-up mushaf-frame rounded-3xl border-2 ${t.border} ${t.card} p-4 sm:p-8 transition-colors duration-300`}
     >
-      {/* Top Toolbar (Responsive Mobile + PC) */}
-      <div className="mb-4 flex flex-col gap-3 border-b border-stone-200/50 pb-4">
+      {/* Ornate Surah Cartouche Header */}
+      {surahName && (
+        <div
+          className={`mb-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-2.5 ${t.cartouche}`}
+        >
+          <span className="text-xs sm:text-sm font-bold tracking-wide">
+            ✦ {surahName}
+          </span>
+          {reciterName && (
+            <span className="text-[11px] opacity-85">{reciterName}</span>
+          )}
+        </div>
+      )}
+
+      {/* Toolbar */}
+      <div className="mb-4 flex flex-col gap-3 border-b border-[#c6922c]/25 pb-4">
         {/* Row 1: Audio Controls */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={togglePlayAll}
-              className="btn-tactile inline-flex min-h-[40px] items-center gap-2 rounded-full bg-emerald-700 px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-emerald-800 cursor-pointer"
+              className="btn-tactile inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#0f2942] px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold text-[#f7e7c4] shadow-sm hover:bg-[#163859] cursor-pointer"
             >
               {isPlayingAll ? (
                 <>
                   <Pause className="h-4 w-4" />
                   <span>Pause</span>
                   <span className="flex items-end gap-0.5 h-3.5 ml-0.5">
-                    <span className="w-0.5 h-full bg-white rounded-full wave-bar" style={{ animationDelay: "0ms" }} />
-                    <span className="w-0.5 h-full bg-white rounded-full wave-bar" style={{ animationDelay: "180ms" }} />
-                    <span className="w-0.5 h-full bg-white rounded-full wave-bar" style={{ animationDelay: "360ms" }} />
+                    <span
+                      className="w-0.5 h-full bg-[#e5b84b] rounded-full wave-bar"
+                      style={{ animationDelay: "0ms" }}
+                    />
+                    <span
+                      className="w-0.5 h-full bg-[#e5b84b] rounded-full wave-bar"
+                      style={{ animationDelay: "180ms" }}
+                    />
+                    <span
+                      className="w-0.5 h-full bg-[#e5b84b] rounded-full wave-bar"
+                      style={{ animationDelay: "360ms" }}
+                    />
                   </span>
                 </>
               ) : (
                 <>
-                  <Volume2 className="h-4 w-4" />
-                  Écouter la sourate
+                  <Volume2 className="h-4 w-4 text-[#e5b84b]" />
+                  Écouter
                 </>
               )}
             </button>
@@ -369,10 +416,10 @@ export default function QuranReciterReader({
             <button
               type="button"
               onClick={() => setLoopVerse((v) => !v)}
-              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
+              className={`btn-tactile inline-flex min-h-[42px] items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold cursor-pointer ${
                 loopVerse
-                  ? "border-amber-500 bg-amber-100 text-amber-900"
-                  : "border-stone-300 bg-white/90 text-stone-700 hover:bg-white"
+                  ? "border-[#c6922c] bg-[#c6922c] text-white"
+                  : "border-[#c6922c]/40 bg-white/90 text-stone-800 hover:bg-white"
               }`}
               title="Répéter le verset en boucle"
             >
@@ -383,7 +430,7 @@ export default function QuranReciterReader({
             <select
               value={playbackRate}
               onChange={(e) => setPlaybackRate(Number(e.target.value))}
-              className="min-h-[40px] rounded-full border border-stone-300 bg-white/90 px-3 py-1.5 text-xs font-medium text-stone-800"
+              className="min-h-[42px] rounded-full border border-[#c6922c]/40 bg-white/90 px-3 py-1.5 text-xs font-medium text-stone-800"
               title="Vitesse de récitation"
             >
               <option value={0.75}>0.75x (Lent)</option>
@@ -397,10 +444,10 @@ export default function QuranReciterReader({
               setHideText((v) => !v);
               setPeekedVerses({});
             }}
-            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+            className={`btn-tactile inline-flex min-h-[42px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
               hideText
-                ? "border-emerald-700 bg-emerald-700 text-white"
-                : "border-stone-300 bg-white/90 text-stone-800 hover:bg-white"
+                ? "border-[#0f2942] bg-[#0f2942] text-white"
+                : "border-[#c6922c]/40 bg-white/90 text-stone-800 hover:bg-white"
             }`}
           >
             {hideText ? (
@@ -417,74 +464,74 @@ export default function QuranReciterReader({
           </button>
         </div>
 
-        {/* Row 2: Warsh/Hafs + Themes + Font Size */}
+        {/* Row 2: Warsh/Hafs + PDF Leçon + Themes + Font Size */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          {hasBothRiwayat && (
-            <div className="flex rounded-full border border-stone-300 bg-white/80 p-0.5 text-xs font-semibold">
-              <button
-                type="button"
-                onClick={() => setRiwaya("warsh")}
-                className={`rounded-full px-3 py-1 transition cursor-pointer ${
-                  riwaya === "warsh"
-                    ? "bg-emerald-700 text-white shadow-sm"
-                    : "text-stone-700"
-                }`}
-              >
-                Warsh (ورش)
-              </button>
-              <button
-                type="button"
-                onClick={() => setRiwaya("hafs")}
-                className={`rounded-full px-3 py-1 transition cursor-pointer ${
-                  riwaya === "hafs"
-                    ? "bg-emerald-700 text-white shadow-sm"
-                    : "text-stone-700"
-                }`}
-              >
-                Hafs (حفص)
-              </button>
-            </div>
-          )}
+          <div className="flex flex-wrap items-center gap-2">
+            {hasBothRiwayat && (
+              <div className="flex rounded-full border border-[#c6922c]/40 bg-white/85 p-0.5 text-xs font-semibold">
+                <button
+                  type="button"
+                  onClick={() => setRiwaya("warsh")}
+                  className={`rounded-full px-3 py-1 transition cursor-pointer ${
+                    riwaya === "warsh"
+                      ? "bg-[#0f2942] text-[#f7e7c4] shadow-sm"
+                      : "text-stone-700"
+                  }`}
+                >
+                  Warsh (ورش)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRiwaya("hafs")}
+                  className={`rounded-full px-3 py-1 transition cursor-pointer ${
+                    riwaya === "hafs"
+                      ? "bg-[#0f2942] text-[#f7e7c4] shadow-sm"
+                      : "text-stone-700"
+                  }`}
+                >
+                  Hafs (حفص)
+                </button>
+              </div>
+            )}
 
-          <div className="flex flex-wrap items-center gap-3">
-            {/* View Mode: Text vs Kamil PDF */}
-            <div className="flex rounded-full border border-stone-300 bg-white/80 p-0.5 text-xs font-semibold">
+            <div className="flex rounded-full border border-[#c6922c]/40 bg-white/85 p-0.5 text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setViewMode("text")}
                 className={`rounded-full px-3 py-1 transition cursor-pointer ${
                   viewMode === "text"
-                    ? "bg-amber-600 text-white shadow-sm"
+                    ? "bg-[#c6922c] text-white shadow-sm"
                     : "text-stone-700"
                 }`}
               >
-                Texte
+                Mushaf
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode("pdf")}
                 className={`inline-flex items-center gap-1 rounded-full px-3 py-1 transition cursor-pointer ${
                   viewMode === "pdf"
-                    ? "bg-amber-600 text-white shadow-sm"
+                    ? "bg-[#c6922c] text-white shadow-sm"
                     : "text-stone-700"
                 }`}
               >
                 <FileText className="h-3 w-3" />
-                Kamil PDF
+                Kamil PDF (Leçon)
               </button>
             </div>
 
             <a
-              href="/kamilou_warsh.pdf"
-              download="Kamil_Darou_Minane_Warsh.pdf"
-              className="btn-tactile inline-flex items-center gap-1 rounded-full border border-emerald-600 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
-              title="Télécharger le Kamil de Darou Minane en PDF pour le lire hors ligne"
+              href={pdfDownloadUrl}
+              download
+              className="btn-tactile inline-flex items-center gap-1 rounded-full border border-[#c6922c] bg-[#fff9ec] px-3 py-1 text-xs font-semibold text-[#8a5d0e] hover:bg-[#f7e7c4]"
+              title="Extraire et télécharger le PDF exact de cette leçon"
             >
               <Download className="h-3 w-3" />
-              PDF
+              Extraire PDF
             </a>
+          </div>
 
-            {/* Theme Swatches */}
+          <div className="flex flex-wrap items-center gap-2.5">
             <div className="flex items-center gap-1.5">
               <Palette className={`h-3.5 w-3.5 ${t.subtext}`} />
               {(Object.keys(THEMES) as MushafTheme[]).map((key) => (
@@ -492,21 +539,19 @@ export default function QuranReciterReader({
                   key={key}
                   type="button"
                   onClick={() => changeTheme(key)}
-                  title={`Thème ${THEMES[key].label}`}
+                  title={THEMES[key].label}
                   className={`h-6 w-6 rounded-full border-2 transition cursor-pointer ${
                     THEMES[key].swatch
-                  } ${theme === key ? "ring-2 ring-emerald-600 ring-offset-1" : ""}`}
+                  } ${theme === key ? "ring-2 ring-[#c6922c] ring-offset-1" : ""}`}
                 />
               ))}
             </div>
 
-            {/* Font Size A- / A+ */}
-            <div className="flex items-center gap-1 rounded-full border border-stone-300 bg-white/90 px-2 py-0.5 text-xs font-bold text-stone-800">
+            <div className="flex items-center gap-1 rounded-full border border-[#c6922c]/40 bg-white/90 px-2 py-0.5 text-xs font-bold text-stone-800">
               <button
                 type="button"
                 onClick={() => changeFontSize(-3)}
-                className="px-1.5 py-0.5 hover:text-emerald-700 cursor-pointer"
-                title="Réduire la taille"
+                className="px-1.5 py-0.5 hover:text-[#0f2942] cursor-pointer"
               >
                 A-
               </button>
@@ -514,8 +559,7 @@ export default function QuranReciterReader({
               <button
                 type="button"
                 onClick={() => changeFontSize(3)}
-                className="px-1.5 py-0.5 hover:text-emerald-700 cursor-pointer"
-                title="Agrandir la taille"
+                className="px-1.5 py-0.5 hover:text-[#0f2942] cursor-pointer"
               >
                 A+
               </button>
@@ -524,44 +568,34 @@ export default function QuranReciterReader({
         </div>
       </div>
 
-      {/* Surah Header + Helper */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <p className={`text-xs ${t.subtext}`}>
-          💡 Touchez un verset pour l&apos;écouter
-          {reciterName ? ` (${reciterName})` : ""}.
-        </p>
-        {surahName && (
-          <span className={`text-xs font-semibold ${t.verseNum}`}>
-            {surahName}
-          </span>
-        )}
-      </div>
-
-      {/* Kamil PDF Viewer OR Fluid Mushaf-style Reading Area */}
+      {/* Kamil PDF Extracted Lesson Viewer OR Mushaf Text */}
       {viewMode === "pdf" ? (
         <div className="animate-fade-up space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-950">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#0f2942]/5 border border-[#c6922c]/40 p-3 text-xs text-stone-800">
             <span>
-              📖 <strong>Kamil de Darou Minane (Warsh)</strong> — Version PDF officielle
+              📖 <strong>Kamil de Darou Minane</strong> — Pages exactes de votre leçon
             </span>
             <a
-              href="/kamilou_warsh.pdf"
+              href={pdfViewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold underline text-emerald-800"
+              className="font-bold underline text-[#0f2942]"
             >
               Ouvrir en plein écran ↗
             </a>
           </div>
           <iframe
-            src="/kamilou_warsh.pdf"
-            title="Kamil de Darou Minane (Warsh)"
-            className="h-[70vh] w-full rounded-2xl border border-stone-200 bg-white"
+            src={pdfViewUrl}
+            title="Kamil de Darou Minane — Leçon PDF"
+            className="h-[70vh] w-full rounded-2xl border border-[#c6922c]/40 bg-white"
           />
         </div>
       ) : (
         <>
-          {/* Basmalah */}
+          <p className={`mb-3 text-xs ${t.subtext}`}>
+            💡 Touchez n&apos;importe quel verset pour l&apos;écouter directement.
+          </p>
+
           {showBasmalah && (
             <div
               dir="rtl"
@@ -575,7 +609,6 @@ export default function QuranReciterReader({
             </div>
           )}
 
-          {/* Fluid Mushaf-style Reading Area */}
           <div
             dir="rtl"
             className={`text-right ${t.text}`}
@@ -599,7 +632,10 @@ export default function QuranReciterReader({
                   key={v.numberInSurah}
                   onClick={() => {
                     if (hideText && !isPeeked) {
-                      setPeekedVerses((p) => ({ ...p, [v.numberInSurah]: true }));
+                      setPeekedVerses((p) => ({
+                        ...p,
+                        [v.numberInSurah]: true,
+                      }));
                     } else {
                       playVerseAt(idx, false);
                     }
@@ -607,7 +643,6 @@ export default function QuranReciterReader({
                   className={`inline rounded-xl px-1.5 py-0.5 transition cursor-pointer ${
                     isCurrent ? t.highlight : t.hover
                   }`}
-                  title={`Écouter le verset ${v.numberInSurah}`}
                 >
                   <span
                     className={
@@ -618,7 +653,9 @@ export default function QuranReciterReader({
                   >
                     {displayText}
                   </span>{" "}
-                  <span className={`inline-block ${t.verseNum} text-[0.82em] mx-1 font-normal`}>
+                  <span
+                    className={`inline-block ${t.verseNum} text-[0.82em] mx-1 font-normal`}
+                  >
                     ﴿{toArabicNumber(v.numberInSurah)}﴾
                   </span>{" "}
                 </span>
@@ -628,25 +665,25 @@ export default function QuranReciterReader({
         </>
       )}
 
-      {/* Bottom Prev / Next Surah Navigation */}
+      {/* Prev / Next Surah Navigation */}
       {(onPrevSurah || onNextSurah) && (
-        <div className="mt-6 flex items-center justify-between gap-3 border-t border-stone-200/50 pt-4">
+        <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#c6922c]/25 pt-4">
           <button
             type="button"
             onClick={onPrevSurah}
             disabled={!onPrevSurah}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-stone-300 bg-white/90 px-4 py-2 text-xs font-semibold text-stone-800 hover:bg-white disabled:opacity-40 cursor-pointer"
+            className="btn-tactile inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#c6922c]/40 bg-white/90 px-4 py-2 text-xs font-semibold text-stone-800 hover:bg-white disabled:opacity-40 cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
-            Sourate précédente
+            Précédente
           </button>
           <button
             type="button"
             onClick={onNextSurah}
             disabled={!onNextSurah}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800 disabled:opacity-40 cursor-pointer"
+            className="btn-tactile inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#0f2942] px-4 py-2 text-xs font-semibold text-[#f7e7c4] hover:bg-[#163859] disabled:opacity-40 cursor-pointer"
           >
-            Sourate suivante
+            Suivante
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>

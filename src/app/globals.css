@@ -2,20 +2,42 @@
 
 @layer base {
   body {
-    background-color: #faf7f2;
-    color: #1c1917;
+    background-color: #f6efe2;
+    background-image: radial-gradient(
+        circle at 20% 10%,
+        rgba(198, 146, 44, 0.08) 0%,
+        transparent 45%
+      ),
+      radial-gradient(
+        circle at 80% 90%,
+        rgba(15, 41, 66, 0.07) 0%,
+        transparent 45%
+      );
+    color: #1a1612;
   }
 }
 
+.bg-arabesque {
+  background-color: #f6efe2;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c6922c' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.mushaf-frame {
+  box-shadow:
+    inset 0 0 0 1px rgba(198, 146, 44, 0.45),
+    inset 0 0 0 5px rgba(198, 146, 44, 0.12),
+    0 12px 32px -12px rgba(15, 41, 66, 0.18);
+}
+
 .font-arabic {
-  font-family: "Amiri", "Scheherazade New", "Traditional Arabic", "Noto Naskh Arabic", serif;
-  line-height: 2.2;
+  font-family: "Scheherazade New", "Noto Naskh Arabic", "Amiri", serif;
+  line-height: 2.3;
 }
 
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -26,10 +48,10 @@
 @keyframes popIn {
   0% {
     opacity: 0;
-    transform: scale(0.95);
+    transform: scale(0.94);
   }
   70% {
-    transform: scale(1.015);
+    transform: scale(1.02);
   }
   100% {
     opacity: 1;
@@ -39,7 +61,7 @@
 
 @keyframes waveBar {
   0%, 100% {
-    transform: scaleY(0.35);
+    transform: scaleY(0.3);
   }
   50% {
     transform: scaleY(1);
@@ -47,15 +69,15 @@
 }
 
 .animate-fade-up {
-  animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-pop {
-  animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: popIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .wave-bar {
-  animation: waveBar 0.8s ease-in-out infinite;
+  animation: waveBar 0.75s ease-in-out infinite;
   transform-origin: bottom;
 }
 
@@ -68,5 +90,5 @@
 }
 
 .btn-tactile:active:not(:disabled) {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }

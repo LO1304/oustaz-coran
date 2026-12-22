@@ -408,42 +408,49 @@ export default function TeacherPage() {
   const selectedSession = sessions.find((s) => s.code === selectedCode);
 
   return (
-    <main className="animate-fade-up mx-auto max-w-6xl px-4 py-6 sm:px-6">
-      {/* Top Bar */}
-      <header className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-700 text-white">
-            <BookOpen className="h-5 w-5" />
+    <div className="bg-arabesque min-h-screen">
+      <main className="animate-fade-up mx-auto max-w-6xl px-4 py-6 sm:px-6">
+        {/* Top Bar */}
+        <header className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#c6922c]/30 pb-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0f2942] text-[#e5b84b] border border-[#c6922c]/60">
+              <BookOpen className="h-5 w-5" />
+            </div>
+            <div>
+              <h1 className="text-xl font-bold text-[#0f2942]">
+                Cockpit Oustaz
+              </h1>
+              <p className="text-xs text-[#6b5a42]">
+                Manuscrit de Darou Minane • Créez un lien et suivez vos élèves
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-xl font-bold text-stone-900">
-              Cockpit Oustaz
-            </h1>
-            <p className="text-xs text-stone-500">
-              Créez un lien (1 sourate ou parcours complet) et suivez la maîtrise de vos élèves
-            </p>
-          </div>
-        </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setShowCreate((v) => !v)}
-            className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800 transition cursor-pointer"
-          >
-            <Plus className="h-4 w-4" />
-            Nouvelle séance / Parcours
-          </button>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-2 text-xs font-medium text-stone-600 hover:bg-stone-100 transition cursor-pointer"
-          >
-            <LogOut className="h-3.5 w-3.5" />
-            Quitter
-          </button>
-        </div>
-      </header>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/coran"
+              className="btn-tactile inline-flex items-center gap-1.5 rounded-full border border-[#c6922c]/60 bg-[#fbf4e4] px-3.5 py-2 text-xs font-semibold text-[#0f2942]"
+            >
+              Coran Complet
+            </Link>
+            <button
+              type="button"
+              onClick={() => setShowCreate((v) => !v)}
+              className="btn-tactile inline-flex items-center gap-2 rounded-full bg-[#0f2942] px-4 py-2 text-sm font-semibold text-[#f7e7c4] shadow-sm hover:bg-[#163859] cursor-pointer"
+            >
+              <Plus className="h-4 w-4 text-[#e5b84b]" />
+              Nouvelle séance / Parcours
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#c6922c]/40 bg-white px-3.5 py-2 text-xs font-medium text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Quitter
+            </button>
+          </div>
+        </header>
 
       {/* Create Session Panel */}
       {showCreate && (
@@ -1002,5 +1009,6 @@ export default function TeacherPage() {
         </section>
       </div>
     </main>
+    </div>
   );
 }
