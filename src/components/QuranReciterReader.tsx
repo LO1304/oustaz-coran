@@ -12,6 +12,10 @@ import {
   Palette,
   FileText,
   Download,
+  Maximize2,
+  Minimize2,
+  BookOpen,
+  ScrollText,
 } from "lucide-react";
 
 export interface Verse {
@@ -126,6 +130,10 @@ export default function QuranReciterReader({
 }: QuranReciterReaderProps) {
   const [riwaya, setRiwaya] = useState<"warsh" | "hafs">(defaultRiwaya);
   const [viewMode, setViewMode] = useState<"text" | "pdf">("text");
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [readingStyle, setReadingStyle] = useState<"scroll" | "pages">("scroll");
+  const [pageIdx, setPageIdx] = useState(0);
+  const touchStartX = useRef<number | null>(null);
   const [theme, setTheme] = useState<MushafTheme>("touba");
   const [fontSize, setFontSize] = useState<number>(38);
   const [isBold, setIsBold] = useState<boolean>(true);
@@ -359,23 +367,74 @@ export default function QuranReciterReader({
   const pdfViewUrl = `/api/kamil-pdf${pdfQuery}`;
   const pdfDownloadUrl = `/api/kamil-pdf${pdfQuery ? `${pdfQuery}&download=1` : "?download=1"}`;
 
+  const VERSES_PER_PAGE = 7;
+  const totalPages = Math.max(1, Math.ceil(verses.length / VERSES_PER_PAGE));
+  const safePageIdx = Math.min(pageIdx, totalPages - 1);
+  const visibleVerses =
+    readingStyle === "pages"
+      ? verses.slice(
+          safePageIdx * VERSES_PER_PAGE,
+          (safePageIdx + 1) * VERSES_PER_PAGE
+        )
+      : verses;
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null || readingStyle !== "pages") return;
+    const diff = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(diff) > 45) {
+      if (diff > 0 && safePageIdx + 1 < totalPages) {
+        setPageIdx((p) => p + 1);
+      } else if (diff < 0 && safePageIdx > 0) {
+        setPageIdx((p) => p - 1);
+      }
+    }
+  };
+
   return (
     <div
-      className={`animate-fade-up mushaf-frame rounded-3xl border-2 ${t.border} ${t.card} p-4 sm:p-8 transition-colors duration-300`}
+      className={`${
+        isFullscreen
+          ? `fixed inset-0 z-50 overflow-y-auto ${t.card} p-4 sm:p-8`
+          : `animate-fade-up mushaf-frame rounded-3xl border-2 ${t.border} ${t.card} p-4 sm:p-8`
+      } transition-colors duration-300`}
     >
       {/* Ornate Surah Cartouche Header */}
-      {surahName && (
-        <div
-          className={`mb-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-2.5 ${t.cartouche}`}
-        >
-          <span className="text-xs sm:text-sm font-bold tracking-wide">
-            ✦ {surahName}
-          </span>
+      <div
+        className={`mb-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-2.5 ${t.cartouche}`}
+      >
+        <span className="text-xs sm:text-sm font-bold tracking-wide">
+          ✦ {surahName || "Mushaf"}
+        </span>
+        <div className="flex items-center gap-2">
           {reciterName && (
-            <span className="text-[11px] opacity-85">{reciterName}</span>
+            <span className="hidden sm:inline text-[11px] opacity-85">
+              {reciterName}
+            </span>
           )}
+          <button
+            type="button"
+            onClick={() => setIsFullscreen((f) => !f)}
+            className="btn-tactile inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold hover:bg-white/25 cursor-pointer"
+          >
+            {isFullscreen ? (
+              <>
+                <Minimize2 className="h-3.5 w-3.5" />
+                Fermer
+              </>
+            ) : (
+              <>
+                <Maximize2 className="h-3.5 w-3.5" />
+                Plein écran
+              </>
+            )}
+          </button>
         </div>
-      )}
+      </div>
 
       {/* Toolbar */}
       <div className="mb-4 flex flex-col gap-3 border-b border-[#c6922c]/25 pb-4">
@@ -521,6 +580,38 @@ export default function QuranReciterReader({
               </button>
             </div>
 
+            <div className="flex rounded-full border border-[#c6922c]/40 bg-white/85 p-0.5 text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => setReadingStyle("scroll")}
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition cursor-pointer ${
+                  readingStyle === "scroll"
+                    ? "bg-[#0f2942] text-[#f7e7c4]"
+                    : "text-stone-700"
+                }`}
+                title="Faire défiler verticalement"
+              >
+                <ScrollText className="h-3 w-3" />
+                Défiler
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setReadingStyle("pages");
+                  setPageIdx(0);
+                }}
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition cursor-pointer ${
+                  readingStyle === "pages"
+                    ? "bg-[#0f2942] text-[#f7e7c4]"
+                    : "text-stone-700"
+                }`}
+                title="Tourner les pages de gauche à droite"
+              >
+                <BookOpen className="h-3 w-3" />
+                Pages ↔
+              </button>
+            </div>
+
             <a
               href={pdfDownloadUrl}
               download
@@ -587,14 +678,24 @@ export default function QuranReciterReader({
             <span>
               📖 <strong>Kamil de Darou Minane</strong> — Pages exactes de votre leçon
             </span>
-            <a
-              href={pdfViewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold underline text-[#0f2942]"
-            >
-              Ouvrir en plein écran ↗
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="https://khassidaenpdf.net/BOOKS/Alxuraan.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline text-[#9a6b16]"
+              >
+                Alxuraan.pdf complet ↗
+              </a>
+              <a
+                href={pdfViewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold underline text-[#0f2942]"
+              >
+                Ouvrir en plein écran ↗
+              </a>
+            </div>
           </div>
           <iframe
             src={pdfViewUrl}
@@ -623,6 +724,8 @@ export default function QuranReciterReader({
 
           <div
             dir="rtl"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
             className={`text-right ${t.text}`}
             style={{
               fontSize: `${fontSize}px`,
@@ -633,7 +736,10 @@ export default function QuranReciterReader({
                 "var(--font-arabic), var(--font-scheherazade), var(--font-amiri), serif",
             }}
           >
-            {verses.map((v, idx) => {
+            {visibleVerses.map((v) => {
+              const idx = verses.findIndex(
+                (item) => item.numberInSurah === v.numberInSurah
+              );
               const isCurrent = playingIndex === idx;
               const isPeeked = peekedVerses[v.numberInSurah];
               const displayText =
@@ -676,6 +782,32 @@ export default function QuranReciterReader({
               );
             })}
           </div>
+
+          {readingStyle === "pages" && totalPages > 1 && (
+            <div className="mt-5 flex items-center justify-between gap-2 rounded-2xl border border-[#c6922c]/40 bg-white/80 px-4 py-2.5">
+              <button
+                type="button"
+                onClick={() => setPageIdx((p) => Math.max(0, p - 1))}
+                disabled={safePageIdx === 0}
+                className="btn-tactile inline-flex items-center gap-1 rounded-full bg-[#0f2942] px-3.5 py-1.5 text-xs font-semibold text-[#f7e7c4] disabled:opacity-40 cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" />
+                Page préc.
+              </button>
+              <span className="text-xs font-bold text-[#0f2942]">
+                Page {safePageIdx + 1} / {totalPages} (glissez ↔)
+              </span>
+              <button
+                type="button"
+                onClick={() => setPageIdx((p) => Math.min(totalPages - 1, p + 1))}
+                disabled={safePageIdx >= totalPages - 1}
+                className="btn-tactile inline-flex items-center gap-1 rounded-full bg-[#0f2942] px-3.5 py-1.5 text-xs font-semibold text-[#f7e7c4] disabled:opacity-40 cursor-pointer"
+              >
+                Page suiv.
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          )}
         </>
       )}
 

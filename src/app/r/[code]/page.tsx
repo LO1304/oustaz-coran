@@ -96,6 +96,7 @@ export default function StudentSessionPage({
 
   const [studentName, setStudentName] = useState("");
   const [studentWhatsapp, setStudentWhatsapp] = useState("");
+  const [profileReady, setProfileReady] = useState(false);
   const [note, setNote] = useState("");
   const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -105,7 +106,10 @@ export default function StudentSessionPage({
   useEffect(() => {
     const savedName = localStorage.getItem("oustaz_student_name") || "";
     const savedWa = localStorage.getItem("oustaz_student_whatsapp") || "";
-    if (savedName) setStudentName(savedName);
+    if (savedName) {
+      setStudentName(savedName);
+      setProfileReady(true);
+    }
     if (savedWa) setStudentWhatsapp(savedWa);
 
     const load = async () => {
@@ -257,6 +261,81 @@ export default function StudentSessionPage({
   const lessonSurahNumbers = items
     .map((it) => it.surah_number)
     .filter((n) => n > 0);
+
+  const handleEnterProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = studentName.trim();
+    if (!trimmed) return;
+    localStorage.setItem("oustaz_student_name", trimmed);
+    if (studentWhatsapp.trim()) {
+      localStorage.setItem("oustaz_student_whatsapp", studentWhatsapp.trim());
+    }
+    await fetch("/api/students", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: trimmed,
+        whatsapp: studentWhatsapp.trim() || undefined,
+      }),
+    }).catch(() => {});
+    await refreshSubmissions(trimmed);
+    setProfileReady(true);
+  };
+
+  if (!profileReady) {
+    return (
+      <div className="bg-arabesque flex min-h-screen items-center justify-center px-5">
+        <div className="animate-pop mushaf-frame w-full max-w-md rounded-3xl border border-[#c6922c]/60 bg-[#fbf4e4] p-7">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0f2942] px-3 py-1 text-xs font-bold text-[#f7e7c4]">
+            <BookOpen className="h-3.5 w-3.5 text-[#e5b84b]" />
+            Leçon : {session.title}
+          </span>
+          <h1 className="mt-4 text-2xl font-bold text-[#0f2942]">
+            Créez votre profil élève
+          </h1>
+          <p className="mt-1 text-xs text-[#6b5a42]">
+            Entrez votre prénom pour accéder à votre espace de lecture et vos
+            leçons.
+          </p>
+
+          <form onSubmit={handleEnterProfile} className="mt-5 space-y-4">
+            <div>
+              <label className="block text-xs font-semibold text-[#5c4f3d] mb-1">
+                Votre Prénom / Nom *
+              </label>
+              <input
+                type="text"
+                value={studentName}
+                onChange={(e) => setStudentName(e.target.value)}
+                placeholder="Ex : Bilal, Amina..."
+                className="w-full rounded-xl border border-[#c6922c]/40 bg-white px-4 py-2.5 text-sm"
+                required
+                autoFocus
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#5c4f3d] mb-1">
+                Numéro WhatsApp (pour recevoir les corrections)
+              </label>
+              <input
+                type="tel"
+                value={studentWhatsapp}
+                onChange={(e) => setStudentWhatsapp(e.target.value)}
+                placeholder="Ex : +221 77 123 45 67"
+                className="w-full rounded-xl border border-[#c6922c]/40 bg-white px-4 py-2.5 text-sm"
+              />
+            </div>
+            <button
+              type="submit"
+              className="btn-tactile w-full rounded-full bg-[#0f2942] py-3.5 text-sm font-semibold text-[#f7e7c4] cursor-pointer"
+            >
+              Entrer dans mon espace →
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-arabesque min-h-screen pb-24">
